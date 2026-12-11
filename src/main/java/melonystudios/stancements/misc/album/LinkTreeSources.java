@@ -3,7 +3,7 @@ package melonystudios.stancements.misc.album;
 import net.minecraft.util.StringRepresentable;
 import org.jetbrains.annotations.NotNull;
 
-/// A list of common websites that the author of a track or author may have an account on.
+/// A list of common websites that the album may be available on, or that the author may have an account on.
 /// @see Album.Builder#addLink(LinkTreeSources, String)
 /// @see Album.Builder#addLink(LinkTreeSources, String, String)
 public enum LinkTreeSources implements StringRepresentable {
@@ -17,6 +17,9 @@ public enum LinkTreeSources implements StringRepresentable {
     SPOTIFY("spotify"),
     APPLE_MUSIC("apple_music"),
     DEEZER("deezer"),
+    AMAZON_MUSIC("amazon_music"),
+    TIDAL("tidal"),
+    QOBUZ("qobuz"),
 
     // donation websites
     KO_FI("ko_fi"),

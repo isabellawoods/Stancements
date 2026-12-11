@@ -1,6 +1,6 @@
 package melonystudios.stancements.data.tag;
 
-import melonystudios.reutilities.util.tag.ReItemTags;
+import melonystudios.reutilities.tag.ReItemTags;
 import melonystudios.stancements.Stancements;
 import melonystudios.stancements.tag.STItemTags;
 import net.minecraft.core.HolderLookup;

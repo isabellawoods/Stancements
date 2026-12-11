@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
 import melonystudios.stancements.block.custom.MusicRecorderBlock;
+import melonystudios.stancements.component.custom.TrackStorage;
 import melonystudios.stancements.item.custom.RecordedDiscItem;
 import melonystudios.stancements.tag.STJukeboxSongTags;
 import net.minecraft.core.Holder;
@@ -85,7 +86,7 @@ public record Track(ResourceLocation identifier, boolean resolved) {
     }
 
     public MutableComponent displayName(Registry<JukeboxSong> jukeboxSongs) {
-        return MusicRecorderBlock.getSongName(jukeboxSongs, this.identifier());
+        return MusicRecorderBlock.getSongName(jukeboxSongs, this.identifier()).withColor(this.resolved() ? TrackStorage.RESOLVED_TEXT_COLOR : TrackStorage.UNRESOLVED_TEXT_COLOR);
     }
 
     public Optional<JukeboxSong> unwrap(Registry<JukeboxSong> jukeboxSongs) {

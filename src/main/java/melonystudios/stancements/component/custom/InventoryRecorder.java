@@ -2,6 +2,8 @@ package melonystudios.stancements.component.custom;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import melonystudios.stancements.block.custom.MusicRecorderBlock;
+import melonystudios.stancements.client.network.RequestRecordingAttempt;
 import melonystudios.stancements.component.STDataComponents;
 import melonystudios.stancements.misc.advancement.STCriteriaTriggers;
 import melonystudios.stancements.misc.recording.RecordingSource;
@@ -25,6 +27,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipProvider;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
@@ -35,6 +38,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 import static melonystudios.stancements.component.STDataComponents.INVENTORY_RECORDER;
+import static melonystudios.stancements.component.STDataComponents.DELAYED_ACTION_BAR_DISPLAY;
 
 public record InventoryRecorder(boolean active, Optional<Track> track, long recordingFinishTick, ItemStack item) implements TooltipProvider {
     public static final Codec<InventoryRecorder> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -58,24 +62,55 @@ public record InventoryRecorder(boolean active, Optional<Track> track, long reco
 
     public static void toggle(Player player, ItemStack stack) {
         InventoryRecorder recorder = stack.get(INVENTORY_RECORDER);
-        if (recorder != null) {
-            Mutable mutable = new Mutable(recorder).active(!recorder.active());
-            if (!mutable.active) mutable.withTrack(null).finishesRecordingAt(0L);
-            stack.set(INVENTORY_RECORDER, mutable.toImmutable());
-            player.displayClientMessage(statusText(mutable.active, mutable.track != null), true);
-            player.playSound(STSounds.INVENTORY_RECORDER_TOGGLE.get());
+        if (recorder == null) return;
+
+        Mutable mutable = new Mutable(recorder).active(!recorder.active());
+        if (!mutable.active) {
+            // show a "recording canceled" text if the recorder is turned off while recording
+            if (mutable.track != null) stack.set(DELAYED_ACTION_BAR_DISPLAY, new DelayedActionBarDisplay(
+                    Component.translatable("tooltip.stancements.inventory_recorder.canceled").withStyle(ChatFormatting.RED),
+                    player.level().getGameTime() + STCommonOptions.ACTION_BAR_DISPLAY_DELAY_TICKS.get()
+            ));
+            mutable.withTrack(null).finishesRecordingAt(0L);
+        } else if (player instanceof ServerPlayer serverPlayer) {
+            // when turned on, send a packet asking the player for the currently playing track
+            PacketDistributor.sendToPlayer(serverPlayer, new RequestRecordingAttempt(Optional.empty(), stack));
         }
+
+        stack.set(INVENTORY_RECORDER, mutable.toImmutable());
+        player.displayClientMessage(statusText(mutable.active, mutable.track != null), true);
+        player.playSound(STSounds.INVENTORY_RECORDER_TOGGLE.get());
     }
 
-    public static void startRecording(Level level, ItemStack stack, Track track) {
+    public static void startRecording(Level level, ItemStack stack, Track track, boolean showRecordingText) {
         InventoryRecorder recorder = stack.get(INVENTORY_RECORDER);
         if (recorder == null || !recorder.active() || recorder.track().isPresent() || hasAlreadyRecorded(recorder.item(), track)) return;
 
         stack.set(INVENTORY_RECORDER, new Mutable(recorder).active(true).finishesRecordingAt(level.getGameTime() + STCommonOptions.DEFAULT_RECORDING_DURATION.get()).withTrack(track).toImmutable());
+
+        // show the recording song text if the recording starts when the player turns this on
+        if (showRecordingText) {
+            Component trackName = track.displayName(level.registryAccess().registryOrThrow(Registries.JUKEBOX_SONG));
+            Component recordingMessage = MusicRecorderBlock.getRecordingMessage(trackName.getString()).withStyle(ChatFormatting.GRAY);
+
+            stack.set(DELAYED_ACTION_BAR_DISPLAY, new DelayedActionBarDisplay(
+                    recordingMessage,
+                    level.getGameTime() + STCommonOptions.ACTION_BAR_DISPLAY_DELAY_TICKS.get()
+            ));
+        }
     }
 
     public static void tick(Level level, Entity entity, ItemStack stack) {
         InventoryRecorder recorder = stack.getOrDefault(INVENTORY_RECORDER, EMPTY);
+        DelayedActionBarDisplay display = stack.get(DELAYED_ACTION_BAR_DISPLAY);
+
+        // display the delayed text
+        if (display != null && display.displayTick() == level.getGameTime() && entity instanceof ServerPlayer player) {
+            player.displayClientMessage(display.text(), true);
+        } else if (display != null && display.displayTick() < level.getGameTime()) {
+            stack.remove(DELAYED_ACTION_BAR_DISPLAY);
+        }
+
         if (recorder.recordingFinishTick() <= 0) return;
 
         // only record if the time matches exactly and it's actually recording
@@ -127,7 +162,7 @@ public record InventoryRecorder(boolean active, Optional<Track> track, long reco
             long ticks = this.recordingFinishTick() - context.level().getGameTime();
             tooltip.accept(Component.translatable(
                     "tooltip.stancements.recording",
-                    this.track().get().displayName(context.level().registryAccess().registryOrThrow(Registries.JUKEBOX_SONG)).withColor(TrackStorage.TEXT_COLOR),
+                    this.track().get().displayName(context.level().registryAccess().registryOrThrow(Registries.JUKEBOX_SONG)),
                     formatLongTickDuration(ticks, context.tickRate())
             ).withStyle(ticks < 0 ? ChatFormatting.RED : ChatFormatting.GRAY));
         }

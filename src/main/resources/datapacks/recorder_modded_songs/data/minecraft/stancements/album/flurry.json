@@ -1,0 +1,38 @@
+{
+  "cover_art": "minecraft:gui/album_cover_art/flurry",
+  "description": {
+    "color": "#A0A0A0",
+    "translate": "album.minecraft.flurry.description"
+  },
+  "link_tree": {
+    "link_tree.amazon_music": "https://music.amazon.com/albums/B0HNWTNL2J",
+    "link_tree.apple_music": "https://music.apple.com/album/minecraft-flurry-original-game-soundtrack-single/6825812418",
+    "link_tree.deezer": "https://deezer.com/album/1128028251",
+    "link_tree.spotify": "https://open.spotify.com/album/6wrBkyDrsp7BCqc6EdcjtH",
+    "link_tree.qobuz": "https://qobuz.com/album/minecraft-flurry-original-game-soundtrack-minecraft-hyper-potions/wcs3ohl2e0dkd",
+    "link_tree.tidal": "https://tidal.com/album/572229488",
+    "link_tree.youtube": "https://youtube.com/playlist?list=OLAK5uy_n5UrjJSdAwVEGbNG8S1vRLm0t-Fv85Wmk",
+    "link_tree.youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_kR35zPJO_-61GEVkb1esxLMqY1gSTrl9A",
+
+    "link_tree.bandcamp.hyper_potions": "https://hyperpotions.bandcamp.com",
+    "link_tree.soundcloud.hyper_potions": "https://soundcloud.com/hyperpotions",
+    "link_tree.own_website.hyper_potions": "https://hyperpotions.com/"
+  },
+  "name": {
+    "italic": true,
+    "translate": "album.minecraft.flurry.title"
+  },
+  "songwriters": [
+    "Hyper Potions"
+  ],
+  "tags": [
+    "electronic",
+    "chiptune"
+  ],
+  "track_listing": [
+    {
+      "id": "minecraft:flurry",
+      "resolved": true
+    }
+  ]
+}

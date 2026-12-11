@@ -3,19 +3,13 @@
   "criteria": {
     "recorded/a_familiar_room": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/a_familiar_room",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/a_familiar_room"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/aerie": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/swamp/aerie",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/swamp/aerie"
       },
       "trigger": "stancements:record_song"
     },
@@ -31,424 +25,283 @@
     },
     "recorded/an_ordinary_day": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/an_ordinary_day",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/an_ordinary_day"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/ancestry": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/ancestry",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/ancestry"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/axolotl": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/water/axolotl",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/water/axolotl"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/ballad_of_the_cats": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/nether/ballad_of_the_cats",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/nether/ballad_of_the_cats"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/boss": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/end/boss",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/end/boss"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/bromeliad": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/bromeliad",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/bromeliad"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/chrysopoeia": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/nether/crimson_forest/chrysopoeia",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/nether/crimson_forest/chrysopoeia"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/clark": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/clark",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/clark"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/comforting_memories": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/comforting_memories",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/comforting_memories"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/concrete_halls": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/nether/concrete_halls",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/nether/concrete_halls"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/crescent_dunes": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/crescent_dunes",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/crescent_dunes"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/danny": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/danny",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/danny"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/dead_voxel": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/nether/dead_voxel",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/nether/dead_voxel"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/deeper": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/deeper",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/deeper"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/dragon_fish": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/water/dragon_fish",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/water/dragon_fish"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/dry_hands": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/dry_hands",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/dry_hands"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/echo_in_the_wind": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/echo_in_the_wind",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/echo_in_the_wind"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/eld_unknown": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/eld_unknown",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/eld_unknown"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/endless": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/endless",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/endless"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/featherfall": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/featherfall",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/featherfall"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/firebugs": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/swamp/firebugs",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/swamp/firebugs"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/floating_dream": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/floating_dream",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/floating_dream"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/haggstrom": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/haggstrom",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/haggstrom"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/infinite_amethyst": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/infinite_amethyst",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/infinite_amethyst"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/key": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/key",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/key"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/komorebi": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/komorebi",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/komorebi"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/labyrinthine": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/swamp/labyrinthine",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/swamp/labyrinthine"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/left_to_bloom": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/left_to_bloom",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/left_to_bloom"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/living_mice": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/living_mice",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/living_mice"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/mice_on_venus": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/mice_on_venus",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/mice_on_venus"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/minecraft": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/minecraft",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/minecraft"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/one_more_day": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/one_more_day",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/one_more_day"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/oxygene": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/oxygene",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/oxygene"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/pokopoko": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/pokopoko",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/pokopoko"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/puzzlebox": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/puzzlebox",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/puzzlebox"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/rubedo": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/nether/nether_wastes/rubedo",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/nether/nether_wastes/rubedo"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/shuniji": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/water/shuniji",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/water/shuniji"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/so_below": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/nether/soulsand_valley/so_below",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/nether/soulsand_valley/so_below"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/stand_tall": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/stand_tall",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/stand_tall"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/subwoofer_lullaby": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/subwoofer_lullaby",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/subwoofer_lullaby"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/sweden": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/sweden",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/sweden"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/the_end": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/end/the_end",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/end/the_end"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/warmth": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/nether/warmth",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/nether/warmth"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/watcher": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/watcher",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/watcher"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/wending": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/wending",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/wending"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/wet_hands": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/wet_hands",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/wet_hands"
       },
       "trigger": "stancements:record_song"
     },
     "recorded/yakusoku": {
       "conditions": {
-        "track": {
-          "id": "minecraft:game/yakusoku",
-          "resolved": true
-        }
+        "track": "minecraft:music/game/yakusoku"
       },
       "trigger": "stancements:record_song"
     }

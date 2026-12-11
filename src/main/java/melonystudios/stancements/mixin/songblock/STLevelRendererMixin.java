@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LevelRenderer.class)
 public class STLevelRendererMixin {
     @Inject(method = "playJukeboxSong", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/LevelRenderer;notifyNearbyEntities(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Z)V"))
-    private void setCancelsClientMusic(Holder<JukeboxSong> song, BlockPos pos, CallbackInfo callback, @Local SoundInstance sound) {
+    private void stancements$addToBlockingDiscs(Holder<JukeboxSong> song, BlockPos pos, CallbackInfo callback, @Local SoundInstance sound) {
         if (song.is(STJukeboxSongTags.CANCELS_AMBIENT_MUSIC) && STClientOptions.MUSIC_DISCS_BLOCK_AMBIENT_MUSIC.get()) {
             STClient.DISCS_BLOCKING_MUSIC.add(sound);
         }

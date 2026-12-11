@@ -1,0 +1,39 @@
+{
+  "cover_art": "minecraft:gui/album_cover_art/lava_chicken",
+  "description": {
+    "color": "#A0A0A0",
+    "translate": "album.minecraft.lava_chicken.description"
+  },
+  "link_tree": {
+    "link_tree.amazon_music": "https://music.amazon.com/albums/B0FDVKVQ3F",
+    "link_tree.apple_music": "https://music.apple.com/album/minecraft-lava-chicken-original-game-soundtrack-single/1821863304",
+    "link_tree.deezer": "https://deezer.com/album/775712871",
+    "link_tree.spotify": "https://open.spotify.com/album/41A9LlTh3wWwS4JjolfaBZ",
+    "link_tree.qobuz": "https://qobuz.com/album/minecraft-lava-chicken-original-game-soundtrack-minecraft-hyper-potions/ihylgvvrfjscb",
+    "link_tree.tidal": "https://tidal.com/browse/album/443330149",
+    "link_tree.youtube": "https://youtube.com/playlist?list=OLAK5uy_lYyLDhGAFDTo8Cz_svAk2y5UOyNIl-qfk",
+    "link_tree.youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_llaTBUB2GftTbFmeUAeeDUQPV6xo4U-7c",
+
+    "link_tree.bandcamp.hyper_potions": "https://hyperpotions.bandcamp.com",
+    "link_tree.soundcloud.hyper_potions": "https://soundcloud.com/hyperpotions",
+    "link_tree.own_website.hyper_potions": "https://hyperpotions.com/"
+  },
+  "name": {
+    "italic": true,
+    "translate": "album.minecraft.lava_chicken.title"
+  },
+  "songwriters": [
+    "Hyper Potions",
+    "Jack Black"
+  ],
+  "tags": [
+    "electronic",
+    "chiptune"
+  ],
+  "track_listing": [
+    {
+      "id": "minecraft:lava_chicken",
+      "resolved": true
+    }
+  ]
+}

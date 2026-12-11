@@ -3,12 +3,15 @@ package melonystudios.stancements.client.command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import melonystudios.stancements.blockentity.custom.MusicRecorderBlockEntity;
+import melonystudios.stancements.client.ClientMusicStation;
 import melonystudios.stancements.component.custom.InventoryRecorder;
 import melonystudios.stancements.item.STItems;
+import melonystudios.stancements.misc.recording.MusicVolumes;
 import melonystudios.stancements.misc.recording.Track;
 import melonystudios.stancements.mixin.recorder.CurrentMusicAccessor;
 import melonystudios.stancements.network.StartRecordingAttempt;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -71,26 +74,13 @@ public class SendCurrentTrackToServerCommand {
             }
         }
 
-        for (int i = 0; i < player.getInventory().offhand.size(); i++) {
-            if (InventoryRecorder.canRecord(player.getInventory().offhand.get(i), track)) {
-                return sendMusicTrack(source, track, (short) (i + 150), "send_current_track_to_server");
-            }
-        }
+        int[] returnValue = new int[] {0};
+        ClientMusicStation.findFirstInventoryRecorder(player, track, foundIndex -> {
+            returnValue[0] = 1;
+            sendMusicTrack(source, track, foundIndex, "send_current_track_to_server");
+        }, () -> source.sendFailure(Component.translatable("commands.mstudios.send_current_track_to_server.fail.in_inventory", player.getDisplayName())));
 
-        for (int i = 0; i < player.getInventory().items.size(); i++) {
-            if (InventoryRecorder.canRecord(player.getInventory().items.get(i), track)) {
-                return sendMusicTrack(source, track, (short) i, "send_current_track_to_server");
-            }
-        }
-
-        for (int i = 0; i < player.getInventory().armor.size(); i++) {
-            if (InventoryRecorder.canRecord(player.getInventory().armor.get(i), track)) {
-                return sendMusicTrack(source, track, (short) (i + 100), "send_current_track_to_server");
-            }
-        }
-
-        source.sendFailure(Component.translatable("commands.mstudios.send_current_track_to_server.fail.in_inventory", player.getDisplayName()));
-        return 0;
+        return returnValue[0];
     }
 
     private static int sendCurrentTrackToBlock(CommandSourceStack source, BlockPos recorderPos) throws CommandSyntaxException {
@@ -114,8 +104,8 @@ public class SendCurrentTrackToServerCommand {
         }
 
         Track track = new Track(music.getSound().getLocation(), false);
-        var options = Minecraft.getInstance().options;
-        var volumes = new StartRecordingAttempt.MusicVolumes(options.getSoundSourceVolume(SoundSource.MASTER) != 0.0, options.getSoundSourceVolume(SoundSource.MUSIC) != 0.0, options.getSoundSourceVolume(SoundSource.RECORDS) != 0.0);
+        Options options = Minecraft.getInstance().options;
+        MusicVolumes volumes = new MusicVolumes(options.getSoundSourceVolume(SoundSource.MASTER) != 0.0, options.getSoundSourceVolume(SoundSource.MUSIC) != 0.0, options.getSoundSourceVolume(SoundSource.RECORDS) != 0.0);
         PacketDistributor.sendToServer(new StartRecordingAttempt(recorderPos, STItems.VINYL_DISC.toStack(), Optional.of(track), volumes));
 
         source.sendSuccess(() -> Component.translatable(

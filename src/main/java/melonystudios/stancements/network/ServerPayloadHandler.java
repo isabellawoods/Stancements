@@ -8,7 +8,7 @@ import melonystudios.stancements.misc.recording.Track;
 import melonystudios.stancements.option.STCommonOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -16,9 +16,10 @@ import java.util.Optional;
 
 /// Handles all serverbound payloads registered by *Stancements*.
 /// @see StartRecordingAttempt
+/// @see SendClientTrack
 public class ServerPayloadHandler {
-    /// Attempts to start a recording of music from the client's {@link melonystudios.stancements.mixin.recorder.CurrentMusicAccessor MusicManager} or from adjacent jukeboxes.
-    /// @param receival The {@link StartRecordingAttempt} payload, containing the position, inserted disc, the client's music and the volumes of the client's sound-related sliders.
+    /// Attempts to start a recording of music from the [client's music station][melonystudios.stancements.client.ClientMusicStation] or from adjacent jukeboxes.
+    /// @param receival The [StartRecordingAttempt] payload, containing the position, inserted disc, the client's music and the volumes of the client's sound-related sliders.
     /// @param context The payload context.
     @SuppressWarnings("deprecation")
     public static void startRecordingAttempt(StartRecordingAttempt receival, IPayloadContext context) {
@@ -37,7 +38,7 @@ public class ServerPayloadHandler {
         }
 
         // fire recording event ~isa 26-06-26
-        StartRecordingAttemptEvent event = StartRecordingAttemptEvent.recordMusic(context.player(), receival.position(), receival.recordableDisc(), receival.clientTrack());
+        StartRecordingAttemptEvent event = StartRecordingAttemptEvent.recordTrack(context.player(), receival.clientTrack(), receival.position(), receival.recordableDisc());
         if (event.isCanceled()) {
             // at least put the disc in the recorder if it can't be recorded
             blockEntity.insertDisc(receival.recordableDisc());
@@ -62,18 +63,14 @@ public class ServerPayloadHandler {
     }
 
     /// Starts a recording on the `inventory_recorder` located at the given slot index.
-    /// @param payload The {@link SendClientTrack} payload, containing the {@linkplain melonystudios.stancements.misc.recording.Track music track} to record at a given slot.
+    /// @param payload The [SendClientTrack] payload, containing the music [track][melonystudios.stancements.misc.recording.Track] to record at a given slot.
     /// @param context The payload context.
-    public static void receiveClientMusicID(SendClientTrack payload, IPayloadContext context) {
-        short index = payload.slotIndex();
-        Inventory inventory = context.player().getInventory();
+    public static void receiveClientTrack(SendClientTrack payload, IPayloadContext context) {
+        ItemStack recorderStack = payload.inventoryRecorderByIndex(context.player().getInventory());
 
-        if (index >= 0 && index < inventory.items.size()) {
-            InventoryRecorder.startRecording(context.player().level(), inventory.items.get(index), payload.clientTrack());
-        } else if (index >= 100 && index < inventory.armor.size() + 100) {
-            InventoryRecorder.startRecording(context.player().level(), inventory.armor.get(index - 100), payload.clientTrack());
-        } else if (index >= 150 && index < inventory.offhand.size() + 150) {
-            InventoryRecorder.startRecording(context.player().level(), inventory.offhand.get(index - 150), payload.clientTrack());
-        }
+        StartRecordingAttemptEvent event = StartRecordingAttemptEvent.recordTrack(context.player(), payload.clientTrack().optionally(), recorderStack, payload.slotIndex());
+        if (event.isCanceled() || event.clientTrack().isEmpty()) return;
+
+        InventoryRecorder.startRecording(context.player().level(), recorderStack, event.clientTrack().get(), payload.showRecordingText());
     }
 }

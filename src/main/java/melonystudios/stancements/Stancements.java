@@ -14,7 +14,6 @@ import melonystudios.stancements.misc.advancement.STCriteriaTriggers;
 import melonystudios.stancements.misc.attachment.STAttachmentTypes;
 import melonystudios.stancements.misc.loot.STLootConditions;
 import melonystudios.stancements.misc.loot.STLootFunctions;
-import melonystudios.stancements.misc.loot.STNumberProviders;
 import melonystudios.stancements.misc.modifier.STModifierComponents;
 import melonystudios.stancements.option.STCommonOptions;
 import melonystudios.stancements.sound.STSounds;
@@ -55,7 +54,6 @@ public class Stancements {
         STCriteriaTriggers.TRIGGERS.register(eventBus);
         STLootFunctions.FUNCTIONS.register(eventBus);
         STLootConditions.CONDITIONS.register(eventBus);
-        STNumberProviders.PROVIDERS.register(eventBus);
         STAttachmentTypes.ATTACHMENTS.register(eventBus);
         STArgumentTypes.TYPES.register(eventBus);
 

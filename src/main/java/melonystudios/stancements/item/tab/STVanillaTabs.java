@@ -68,8 +68,6 @@ public class STVanillaTabs {
             event.insertAfter(STItems.BLUE_CRAFTING_TABLE_CLOTH.toStack(), STItems.PURPLE_CRAFTING_TABLE_CLOTH.toStack(), PARENT_AND_SEARCH_TABS);
             event.insertAfter(STItems.PURPLE_CRAFTING_TABLE_CLOTH.toStack(), STItems.MAGENTA_CRAFTING_TABLE_CLOTH.toStack(), PARENT_AND_SEARCH_TABS);
             event.insertAfter(STItems.MAGENTA_CRAFTING_TABLE_CLOTH.toStack(), STItems.PINK_CRAFTING_TABLE_CLOTH.toStack(), PARENT_AND_SEARCH_TABS);
-            event.insertAfter(STItems.PINK_CRAFTING_TABLE_CLOTH.toStack(), STItems.GLASS_CASING.toStack(), PARENT_AND_SEARCH_TABS);
-            event.insertAfter(STItems.GLASS_CASING.toStack(), STItems.TINTED_GLASS_CASING.toStack(), PARENT_AND_SEARCH_TABS);
         }
 
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS || event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
@@ -77,6 +75,8 @@ public class STVanillaTabs {
             event.insertAfter(STItems.MUSIC_RECORDER.toStack(), STItems.musicRemixer(STItems.MUSIC_REMIXER, 1, false), PARENT_AND_SEARCH_TABS);
             event.insertAfter(STItems.musicRemixer(STItems.MUSIC_REMIXER, 1, false), STItems.musicRemixer(STItems.TINTED_MUSIC_REMIXER, 1, false), PARENT_AND_SEARCH_TABS);
             event.insertAfter(STItems.musicRemixer(STItems.TINTED_MUSIC_REMIXER, 1, false), STItems.musicRemixer(STItems.MUSIC_REMIXER, 1, true), PARENT_AND_SEARCH_TABS);
+            event.insertAfter(STItems.musicRemixer(STItems.MUSIC_REMIXER, 1, true), STItems.GLASS_CASING.toStack(), PARENT_AND_SEARCH_TABS);
+            event.insertAfter(STItems.GLASS_CASING.toStack(), STItems.TINTED_GLASS_CASING.toStack(), PARENT_AND_SEARCH_TABS);
         }
 
         if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS || event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {

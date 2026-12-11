@@ -1,0 +1,124 @@
+{
+  "cover_art": "aether:gui/album_cover_art/the_aether_original_soundtrack",
+  "description": {
+    "color": "#A0A0A0",
+    "translate": "album.aether.the_aether_original_soundtrack.description"
+  },
+  "link_tree": {
+    "link_tree.amazon_music": "https://music.amazon.com/albums/B00IWZ1YL4",
+    "link_tree.apple_music": "https://music.apple.com/album/the-aether-soundtrack-part-1/797631463",
+    "link_tree.bandcamp": "https://emilevankrieken.bandcamp.com/album/the-aether-ii-original-soundtrack",
+    "link_tree.deezer": "https://deezer.com/album/6849577",
+    "link_tree.soundcloud": "https://soundcloud.com/emile-van-krieken/sets/aether-1",
+    "link_tree.spotify": "https://open.spotify.com/album/4x68ncuL95vl4PWkbu8Ex9",
+    "link_tree.youtube": "https://youtube.com/playlist?list=OLAK5uy_letY3R_nh9F8ioSUBwdDUQef0lqbspf_Y",
+    "link_tree.youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_kISgyPv2lSuIkzIakCgXYg5i2Afv5lNhs",
+
+    "link_tree.bandcamp.emile_van_krieken": "https://emilevankrieken.bandcamp.com",
+    "link_tree.soundcloud.emile_van_krieken": "https://soundcloud.com/emile-van-krieken"
+  },
+  "name": {
+    "italic": true,
+    "translate": "album.aether.the_aether_original_soundtrack.title"
+  },
+  "songwriters": [
+    "Emile van Krieken"
+  ],
+  "tags": [
+    "ambient",
+    "electronic",
+    "orchestral",
+    "instrumental"
+  ],
+  "track_listing": [
+    [
+      {
+        "id": "aether:aether1",
+        "resolved": true
+      },
+      "aether:music/aether1"
+    ],
+    [
+      {
+        "id": "aether:aether2",
+        "resolved": true
+      },
+      "aether:music/aether2"
+    ],
+    [
+      {
+        "id": "aether:aether3",
+        "resolved": true
+      },
+      "aether:music/aether3"
+    ],
+    [
+      {
+        "id": "aether:aether4",
+        "resolved": true
+      },
+      "aether:music/aether4"
+    ],
+    [
+      {
+        "id": "aether:aether5",
+        "resolved": true
+      },
+      "aether:music/aether5"
+    ],
+    [
+      {
+        "id": "aether:aether_night1",
+        "resolved": true
+      },
+      "aether:music/aether_night1"
+    ],
+    [
+      {
+        "id": "aether:aether_night2",
+        "resolved": true
+      },
+      "aether:music/aether_night2"
+    ],
+    [
+      {
+        "id": "aether:aether6",
+        "resolved": true
+      },
+      "aether:music/aether6"
+    ],
+    {
+      "id": "aether:approaches",
+      "resolved": true
+    },
+    [
+      {
+        "id": "aether:boss/slider_fight",
+        "resolved": true
+      },
+      "aether:music/boss/slider_fight"
+    ],
+    {
+      "id": "aether:victory",
+      "resolved": true
+    },
+    [
+      {
+        "id": "aether:menu",
+        "resolved": true
+      },
+      "aether:music/menu"
+    ],
+    {
+      "id": "aether:a_morning_wish",
+      "resolved": true
+    },
+    [
+      {
+        "id": "aether:nether_menu",
+        "resolved": true
+      },
+      "aether:music/nether_menu"
+    ]
+  ]
+}

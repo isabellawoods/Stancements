@@ -161,6 +161,7 @@
       "minecraft:ambient/nether/warped_forest/addition4",
       "minecraft:ambient/nether/warped_forest/addition5",
       "minecraft:ambient/nether/warped_forest/addition6"
-    ]
+    ],
+    "subtitle": "subtitles.vinyl_modifier.music_disc_decay"
   }
 }

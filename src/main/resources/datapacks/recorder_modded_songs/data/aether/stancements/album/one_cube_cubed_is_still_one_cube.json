@@ -1,0 +1,44 @@
+{
+  "cover_art": "aether:gui/album_cover_art/one_cube_cubed_is_still_one_cube",
+  "description": {
+    "color": "#A0A0A0",
+    "translate": "album.aether.one_cube_cubed_is_still_one_cube.description"
+  },
+  "link_tree": {
+    "link_tree.apple_music": "https://music.apple.com/album/one-cube-cubed-is-still-one-cube-single/1773031720",
+    "link_tree.bandcamp": "https://sunsette.bandcamp.com/album/one-cube-cubed-is-still-one-cube",
+    "link_tree.deezer": "https://deezer.com/album/654004801",
+    "link_tree.spotify": "https://open.spotify.com/album/0QrWHBrNziZmFLjOtra5Fh",
+    "link_tree.youtube": "https://youtube.com/playlist?list=OLAK5uy_lHH4eWvEq07_cu23PwOFXVW54LIMPiyXU",
+    "link_tree.youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_klmYRmxm5CkHXp2HPVEAemVYGOJDAho90",
+
+    "link_tree.bandcamp.sunsette": "https://sunsette.bandcamp.com"
+  },
+  "name": {
+    "italic": true,
+    "translate": "album.aether.one_cube_cubed_is_still_one_cube.title"
+  },
+  "songwriters": [
+    "sunsette"
+  ],
+  "tags": [
+    "ambient"
+  ],
+  "track_listing": [
+    {
+      "id": "aether:sliders_wrath",
+      "resolved": true
+    },
+    [
+      {
+        "id": "aether:boss/valkyrie_queen_fight",
+        "resolved": true
+      },
+      "aether:music/boss/valkyrie_queen_fight"
+    ],
+    {
+      "id": "aether:klepto",
+      "resolved": true
+    }
+  ]
+}

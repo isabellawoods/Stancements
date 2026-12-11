@@ -3,6 +3,7 @@
 # The overall format is standard TOML format, v0.5.0.
 # Note that there are a couple of TOML lists in this file.
 # Find more information on toml format here:  https://github.com/toml-lang/toml
+
 # The name of the mod loader type to load - for regular FML @Mod mods it should be javafml
 modLoader="javafml" #mandatory
 # A version range to match for said mod loader - for regular FML @Mod it will be the FML version. This is currently 2.
@@ -95,7 +96,7 @@ issueTrackerURL="https://github.com/isabellawoods/Stancements/issues" #optional
 [[dependencies.${mod_id}]]
     modId="reutilities"
     type="required"
-    versionRange="[1.4.0,),(,1.6.0)"
+    versionRange="[1.6.0,)"
     ordering="NONE"
     side="BOTH"
 

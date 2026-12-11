@@ -1,6 +1,6 @@
 package melonystudios.stancements.misc.modifier;
 
-import melonystudios.stancements.blockentity.BlockBasedMusicPlayer;
+import melonystudios.stancements.blockentity.BlockBasedMusicSource;
 import melonystudios.stancements.blockentity.custom.MusicRecorderBlockEntity;
 import melonystudios.stancements.misc.recording.Track;
 import net.minecraft.core.BlockPos;
@@ -45,7 +45,7 @@ public class ModificationContext {
         if (block instanceof Container container) musicDisc = container.getItem(0);
 
         Track track = null;
-        if (block instanceof BlockBasedMusicPlayer player) track = Track.forJukeboxSong(block.getLevel(), player.song());
+        if (block instanceof BlockBasedMusicSource source) track = source.track();
 
         return new ModificationContext((ServerLevel) block.getLevel(), block.getBlockPos().getCenter(), musicDisc, track, false, ticks -> {});
     }

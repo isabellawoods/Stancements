@@ -3,6 +3,23 @@
     "option.stancements.music_discs_block_ambient_music",
     "option.stancements.music_discs_block_ambient_music.tooltip",
 
+    "commands.mstudios.help.success",
+    "commands.mstudios.help.added_by",
+    "commands.mstudios.help.since",
+    "commands.mstudios.help.enabled_by",
+    "commands.mstudios.help.syntax",
+
+    "menu.stancements.command_help.title.mod",
+    "menu.stancements.command_help.title.separator",
+    "menu.stancements.command_help.category.gameplay",
+    "menu.stancements.command_help.category.visual",
+    "menu.stancements.command_help.category.develop",
+    "menu.stancements.command_help.copied_text",
+    "menu.stancements.command_help.shortcuts",
+    "menu.stancements.command_help.shortcuts.title",
+    "menu.stancements.command_help.shortcuts.copy",
+    "menu.stancements.command_help.shortcuts.copy.mac",
+
     "tooltip.stancements.recording_music",
     "tooltip.stancements.recording_music_disc",
     "tooltip.stancements.music_id_present.command",

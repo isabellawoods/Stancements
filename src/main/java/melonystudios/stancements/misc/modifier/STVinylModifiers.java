@@ -1,17 +1,23 @@
 package melonystudios.stancements.misc.modifier;
 
+import melonystudios.reutilities.api.picker.ColorPicker;
+import melonystudios.reutilities.registry.loot.function.ColorPickDyedColorFunction;
+import melonystudios.reutilities.registry.loot.function.SetRandomDyesFunction;
+import melonystudios.reutilities.registry.loot.number.Sum;
+import melonystudios.reutilities.util.ReRegistries;
 import melonystudios.stancements.Stancements;
 import melonystudios.stancements.component.custom.RecordableTransform;
 import melonystudios.stancements.item.STItems;
+import melonystudios.stancements.misc.STColorPickers;
 import melonystudios.stancements.misc.STRegistries;
 import melonystudios.stancements.misc.loot.condition.ItemRecorderStateCondition;
 import melonystudios.stancements.misc.loot.function.*;
-import melonystudios.stancements.misc.loot.number.Sum;
 import melonystudios.stancements.misc.modifier.type.EjectAfterTicksModifier;
 import melonystudios.stancements.misc.modifier.type.PlaySoundModifier;
 import melonystudios.stancements.misc.modifier.type.ReplaceRecordableDiscModifier;
 import melonystudios.stancements.misc.recording.Track;
 import melonystudios.stancements.sound.STSounds;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -20,6 +26,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.valueproviders.ConstantFloat;
 import net.minecraft.util.valueproviders.ConstantInt;
+import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.item.JukeboxSongs;
 import net.minecraft.world.item.enchantment.ConditionalEffect;
 import net.minecraft.world.level.storage.loot.providers.number.BinomialDistributionGenerator;
@@ -36,14 +43,14 @@ public class STVinylModifiers {
     public static final ResourceKey<VinylModifier> MUSIC_DISC_5 = register("music_disc_5");
 
     public static void bootstrap(BootstrapContext<VinylModifier> context) {
-        var jukeboxSongs = context.lookup(Registries.JUKEBOX_SONG);
+        HolderGetter<JukeboxSong> jukeboxSongs = context.lookup(Registries.JUKEBOX_SONG);
 
         // pipeline
         context.register(FINISH_RECORDING, VinylModifier.modifier(List.of())
                 .recordingText(Component.translatable("tooltip.stancements.finished_recording").withColor(Stancements.ACCENT_COLOR))
                 .withFunction(TransformRecordableFunction.withTransform(RecordableTransform.Transforms.ON_RECORD).build())
-                .withFunction(StyleRecordableDiscFunction.style(
-                        recordedDiscDyes(),
+                .withFunction(StyleRecordableDiscPickerFunction.style(
+                        recordedDiscColorPicker(context.lookup(ReRegistries.COLOR_PICKER)),
                         (SetRandomLabelFunction) SetRandomLabelFunction.withDefaultLabelRange().build()
                 ).build())
                 .modifiesAtFinish()
@@ -115,6 +122,10 @@ public class STVinylModifiers {
         return (SetRandomDyesFunction) SetRandomDyesFunction.withCount(
                 Sum.sum(ConstantValue.exactly(1), BinomialDistributionGenerator.binomial(2, 0.75F))
         ).build();
+    }
+
+    public static ColorPickDyedColorFunction recordedDiscColorPicker(HolderGetter<ColorPicker> colorPickers) {
+        return (ColorPickDyedColorFunction) ColorPickDyedColorFunction.pickColor(colorPickers.getOrThrow(STColorPickers.RECORDED_DISC), true, false).build();
     }
 
     public static ResourceKey<VinylModifier> register(String name) {

@@ -1,0 +1,32 @@
+{
+  "initial_values": [
+    "#ffffff",
+    "#ffffff",
+    "#202020"
+  ],
+  "interpolation_targets": [
+    "#f8f8f8",
+    "#b1aca3",
+    "#6c7b83",
+    "#8f5b35",
+    "#d2382e",
+    "#ff8118",
+    "#ffda39",
+    "#7bc618",
+    "#4a6313",
+    "#129e9d",
+    "#62c4ef",
+    "#3a4da5",
+    "#942aca",
+    "#cc49b9",
+    "#f8a6bd",
+    "#fde4ab",
+    "#b3c583"
+  ],
+  "pick_and_mix_amount": {
+    "type": "minecraft:uniform",
+    "max_inclusive": 3,
+    "min_inclusive": 1
+  },
+  "random_sequence": "stancements:color_picker/recorded_disc"
+}

@@ -1,9 +1,9 @@
 package melonystudios.stancements.mixin.recorder;
 
-import melonystudios.stancements.blockentity.BlockBasedMusicPlayer;
+import melonystudios.stancements.blockentity.BlockBasedMusicSource;
+import melonystudios.stancements.misc.recording.Track;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -12,6 +12,7 @@ import net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.IBackpackWrapper;
 import net.p3pp3rf1y.sophisticatedcore.upgrades.jukebox.JukeboxUpgradeItem;
 import net.p3pp3rf1y.sophisticatedcore.upgrades.jukebox.JukeboxUpgradeWrapper;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
@@ -21,7 +22,7 @@ import java.util.Optional;
 
 @Pseudo
 @Mixin(value = BackpackBlockEntity.class, remap = false)
-public abstract class STBackpackBlockEntityMixin extends BlockEntity implements BlockBasedMusicPlayer {
+public abstract class STBackpackBlockEntityMixin extends BlockEntity implements BlockBasedMusicSource {
     @Shadow
     public abstract IBackpackWrapper getBackpackWrapper();
 
@@ -30,9 +31,9 @@ public abstract class STBackpackBlockEntityMixin extends BlockEntity implements 
     }
 
     @Override
-    public JukeboxSong song() {
+    public @Nullable Track track() {
         if (this.getLevel() == null) return null;
-        return BlockBasedMusicPlayer.sourceSongFromItem(this.getLevel().registryAccess(), this.musicDisc()).orElse(null);
+        return BlockBasedMusicSource.sourceTrackFromItem(this.musicDisc());
     }
 
     @Override

@@ -2,6 +2,7 @@ package melonystudios.stancements.misc.loot.function;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import melonystudios.reutilities.registry.loot.function.SetRandomDyesFunction;
 import melonystudios.stancements.blockentity.custom.MusicRecorderBlockEntity;
 import melonystudios.stancements.component.STDataComponents;
 import melonystudios.stancements.item.custom.RecordedDiscItem;
@@ -13,7 +14,6 @@ import melonystudios.stancements.misc.modifier.ModificationContext;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
@@ -45,7 +45,7 @@ public class StyleRecordableDiscFunction extends LootItemConditionalFunction imp
     protected ItemStack run(ItemStack stack, LootContext context) {
         ItemStack copyStack = stack.copy();
         ResourceLocation stylesID;
-        if (this.context != null) {
+        if (this.context != null && this.context.track() != null) {
             stylesID = this.context.track().jukeboxSongID();
         } else if (context.getParamOrNull(LootContextParams.BLOCK_ENTITY) instanceof MusicRecorderBlockEntity recorder && recorder.track() != null) {
             stylesID = recorder.track().jukeboxSongID();
@@ -57,8 +57,8 @@ public class StyleRecordableDiscFunction extends LootItemConditionalFunction imp
         RecordedDiscStyle copyStyle = discStyles.get(stylesID);
 
         // color
-        if (copyStyle != null && copyStyle.color() > 0) {
-            copyStack.set(DataComponents.DYED_COLOR, new DyedItemColor(copyStyle.color(), false));
+        if (copyStyle != null && copyStyle.color().isPresent()) {
+            copyStack.set(DataComponents.DYED_COLOR, new DyedItemColor(copyStyle.color().get(), false));
         } else {
             copyStack = this.dyesSetter.run(copyStack, context);
         }

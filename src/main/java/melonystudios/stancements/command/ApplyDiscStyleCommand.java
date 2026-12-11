@@ -63,8 +63,8 @@ public class ApplyDiscStyleCommand {
         }
 
         // color
-        if (discStyle.color() > 0) {
-            slotStack.set(DataComponents.DYED_COLOR, new DyedItemColor(discStyle.color(), false));
+        if (discStyle.color().isPresent()) {
+            slotStack.set(DataComponents.DYED_COLOR, new DyedItemColor(discStyle.color().get(), false));
         }
 
         // label

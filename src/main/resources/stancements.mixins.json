@@ -2,10 +2,12 @@
   "required": true,
   "minVersion": "0.8.5",
   "package": "melonystudios.stancements.mixin",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [
     "STBannerItemMixin",
     "STShearsItemMixin",
+    "album.STJukeboxPlayableMixin",
+    "recorder.JukeboxSongHolderAccessor",
     "recorder.STBackpackBlockEntityMixin",
     "recorder.STJukeboxBlockEntityMixin",
     "recorder.STServerPlayerMixin",
@@ -17,6 +19,9 @@
   "client": [
     "logo.STCreativeModeInventoryScreenMixin",
     "recorder.CurrentMusicAccessor",
+    "recorder.infmusic.CurrentInfiniteMusicAccessor",
+    "recorder.infmusic.STInfiniteMusicMixin",
+    "recorder.infmusic.STInfiniteMusicTrackerMixin",
     "recorder.inventory.STMusicManagerMixin",
     "songblock.STLevelRendererMixin",
     "songblock.STStorageSoundHandlerMixin"

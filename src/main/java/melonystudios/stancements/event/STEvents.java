@@ -3,6 +3,7 @@ package melonystudios.stancements.event;
 import melonystudios.reutilities.event.custom.AddComponentTooltipsEvent;
 import melonystudios.stancements.Stancements;
 import melonystudios.stancements.block.STBlocks;
+import melonystudios.stancements.blockentity.STBlockEntities;
 import melonystudios.stancements.client.network.ClientPayloadHandler;
 import melonystudios.stancements.client.network.RequestRecordingAttempt;
 import melonystudios.stancements.command.ApplyDiscStyleCommand;
@@ -12,12 +13,12 @@ import melonystudios.stancements.command.UpdateRecordedDiscCommand;
 import melonystudios.stancements.component.STDataComponents;
 import melonystudios.stancements.data.loot.STLootModifierProvider;
 import melonystudios.stancements.data.loot.STLootTableProvider;
-import melonystudios.stancements.data.misc.STDataMapsProvider;
-import melonystudios.stancements.data.misc.STDataPackRegistriesProvider;
-import melonystudios.stancements.data.misc.STRecipeProvider;
-import melonystudios.stancements.data.misc.Stadvancements;
 import melonystudios.stancements.data.model.STBlockStateProvider;
 import melonystudios.stancements.data.model.STItemModelProvider;
+import melonystudios.stancements.data.registry.STDataMapProvider;
+import melonystudios.stancements.data.registry.STDataPackRegistriesProvider;
+import melonystudios.stancements.data.registry.STRecipeProvider;
+import melonystudios.stancements.data.registry.Stadvancements;
 import melonystudios.stancements.data.tag.STBlockTagsProvider;
 import melonystudios.stancements.data.tag.STItemTagsProvider;
 import melonystudios.stancements.data.tag.STJukeboxSongTagsProvider;
@@ -42,15 +43,19 @@ import net.minecraft.world.entity.vehicle.AbstractMinecart;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.data.AdvancementProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.RegisterCauldronFluidContentEvent;
+import net.neoforged.neoforge.items.wrapper.InvWrapper;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
@@ -81,7 +86,7 @@ public class STEvents {
             generator.addProvider(true, new STRecipeProvider(output, registries));
             generator.addProvider(true, new STLootTableProvider(output, registries));
             generator.addProvider(true, new STLootModifierProvider(output, registries));
-            generator.addProvider(true, new STDataMapsProvider(output, registries));
+            generator.addProvider(true, new STDataMapProvider(output, registries));
 
             // Tags
             STBlockTagsProvider blockTags = new STBlockTagsProvider(output, registries, fileHelper);
@@ -123,6 +128,16 @@ public class STEvents {
     }
 
     @SubscribeEvent
+    public static void onServerStopping(ServerStoppingEvent event) {
+        Album.clearListingMappings("as the server is closing");
+    }
+
+    @SubscribeEvent
+    public static void onResourceReload(AddReloadListenerEvent event) {
+        Album.clearListingMappings("due to a resource manager reload");
+    }
+
+    @SubscribeEvent
     public static void registerPayloadHandlers(RegisterPayloadHandlersEvent event) {
         var registrar = event.registrar(Stancements.NETWORK_VERSION);
         registrar.playToClient(RequestRecordingAttempt.TYPE, RequestRecordingAttempt.STREAM_CODEC, (receival, context) -> context.enqueueWork(
@@ -153,5 +168,10 @@ public class STEvents {
                 event.registerEntity(STCapabilities.MINECART_TAGS, type, (entity, data) -> entity.getData(STAttachmentTypes.MINECART_TAGS.get()));
             }
         }
+
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STBlockEntities.MUSIC_RECORDER.get(),
+                (recorder, side) -> new InvWrapper(recorder));
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, STBlockEntities.ALBUM.get(),
+                (album, side) -> new InvWrapper(album));
     }
 }

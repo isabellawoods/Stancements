@@ -33,7 +33,7 @@ public class UpdateRecordedDiscCommand {
             .put("nether1", "concrete_halls").put("nether2", "dead_voxel").put("nether3", "warmth").put("nether4", "ballad_of_the_cats")
             .put("end/end", "end/the_end")
             // The Mato music pack songs from 1.16
-            .put("themato", "minecraft") // correct mod ID
+            .put("themato", ResourceLocation.DEFAULT_NAMESPACE) // correct mod ID
             .put("caves_and_cliffs/", "")
             .put("wild_update/", "swamp/")
             .put("trails_and_tales/", "")

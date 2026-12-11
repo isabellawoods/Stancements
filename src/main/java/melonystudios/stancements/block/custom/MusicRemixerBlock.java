@@ -38,6 +38,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -80,6 +81,11 @@ public class MusicRemixerBlock extends BaseEntityBlock {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return state.getValue(OPEN) ? OPENED_SHAPE : super.getShape(state, level, pos, context);
+    }
+
+    @Override
+    protected VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos) {
+        return OPENED_SHAPE;
     }
 
     @Override
@@ -132,7 +138,9 @@ public class MusicRemixerBlock extends BaseEntityBlock {
         if (!state.getValue(OPEN) && this.replaceableByCasing(level, abovePos)) {
             BlockState casingState = pushEntitiesUp(
                     level.getBlockState(abovePos),
-                    this.casing.value().defaultBlockState().setValue(STBlockStateProperties.SUPPORTED, true),
+                    this.casing.value().defaultBlockState()
+                            .setValue(STBlockStateProperties.SUPPORTED, true)
+                            .setValue(BlockStateProperties.WATERLOGGED, level.getFluidState(abovePos).is(Fluids.WATER)),
                     level, abovePos
             );
             level.destroyBlock(abovePos, true);

@@ -1,7 +1,7 @@
 package melonystudios.stancements.data.loot;
 
 import melonystudios.stancements.Stancements;
-import melonystudios.stancements.misc.STLootTables;
+import melonystudios.stancements.misc.loot.STLootTables;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;

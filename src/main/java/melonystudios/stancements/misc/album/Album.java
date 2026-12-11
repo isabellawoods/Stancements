@@ -1,25 +1,32 @@
 package melonystudios.stancements.misc.album;
 
+import com.google.common.base.Stopwatch;
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
+import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
 import melonystudios.stancements.misc.STRegistries;
 import melonystudios.stancements.misc.recording.Track;
 import melonystudios.stancements.util.STDebuggingFlags;
 import net.minecraft.Util;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.RegistryFixedCodec;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.JukeboxSong;
 import org.slf4j.Logger;
 
 import java.text.NumberFormat;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 /// An **album** defines a list of tracks that an [**album block**][melonystudios.stancements.blockentity.custom.AlbumBlockEntity] will store, and provides information about the album, its songwriter(s) and its description.
 ///
@@ -47,6 +54,8 @@ public record Album(Component name, Component description, Optional<ResourceLoca
     ).apply(instance, Album::new)).validate(album -> validateAlbum(album, STDebuggingFlags.LOGGING));
     public static final Codec<Holder<Album>> CODEC = RegistryFixedCodec.create(STRegistries.ALBUM);
     public static final StreamCodec<RegistryFriendlyByteBuf, Holder<Album>> STREAM_CODEC = ByteBufCodecs.holderRegistry(STRegistries.ALBUM);
+    public static final Object2ObjectArrayMap<Track, ResourceKey<Album>> ALBUM_LISTINGS = new Object2ObjectArrayMap<>();
+    public static final Object2IntArrayMap<Track> LISTING_POSITIONS = Util.make(new Object2IntArrayMap<>(), map -> map.defaultReturnValue(-1));
 
     /// Creates an instance of the **album definition builder**.
     public static Builder album() {
@@ -80,6 +89,60 @@ public record Album(Component name, Component description, Optional<ResourceLoca
         LOGGER.debug(builder.toString());
         return DataResult.success(album);
     }
+
+    /// Locates a jukebox song's album within all registered albums using the [#ALBUM_LISTINGS] map.
+    /// @param albums The `album` [registry][Registry] to create the resulting [`Listing`][Listing].
+    /// @param song A holder of the jukebox song to be located.
+    /// @return A [`Listing`][Listing] containing the album's resource key, the track, and the track's position in the album, or `null` if the jukebox song is not in any album.
+    public static Listing findJukeboxSong(Registry<Album> albums, Holder<JukeboxSong> song) {
+        // hopefully the only time this map should be empty is when it is first built or cleared ~isa 09-12-26
+        if (ALBUM_LISTINGS.isEmpty()) {
+            buildListingMappings(albums);
+        }
+
+        Track track = Track.forJukeboxSong(song);
+        int positionInAlbum = LISTING_POSITIONS.getInt(track);
+        if (positionInAlbum == -1) {
+            return null;
+        } else {
+            return new Listing(albums.getHolderOrThrow(ALBUM_LISTINGS.get(track)), track, positionInAlbum);
+        }
+    }
+
+    /// Builds a listings map using the tracklists of all registered albums.
+    /// - [#ALBUM_LISTINGS] maps each track with their respective *album resource key*;
+    /// - [#LISTING_POSITIONS] maps each track with their position on the album, starting at 1. This is shown on the tooltips of music discs.
+    /// @param albums The `album` [registry][Registry] to source the tracks.
+    public static void buildListingMappings(Registry<Album> albums) {
+        Stopwatch stopwatch = Stopwatch.createStarted();
+        LOGGER.info("Building tracklist mappings for {} album(s)...", albums.size());
+
+        for (Album album : albums) {
+            Optional<ResourceKey<Album>> albumKey = albums.getResourceKey(album);
+            if (albumKey.isEmpty()) continue;
+
+            for (int i = 0; i < album.trackListing().listings().size(); ++i) {
+                List<Track> tracks = album.trackListing().listings().get(i);
+                for (Track track : tracks) {
+                    ALBUM_LISTINGS.put(track, albumKey.get());
+                    LISTING_POSITIONS.put(track, i + 1);
+                }
+            }
+        }
+        LOGGER.info("Mapped {} tracks in {} ms", ALBUM_LISTINGS.size(), stopwatch.elapsed(TimeUnit.MILLISECONDS));
+    }
+
+    public static void clearListingMappings(String reason) {
+        ALBUM_LISTINGS.clear();
+        LISTING_POSITIONS.clear();
+        LOGGER.info("Cleared tracklist mappings {}", reason);
+    }
+
+    /// Represents a track within an album.
+    /// @param album A holder of the album this track is in.
+    /// @param track The [track][Track].
+    /// @param positionInAlbum The position this track is within its album, starting at 1.
+    public record Listing(Holder<Album> album, Track track, int positionInAlbum) {}
 
     /// @param listings A list of [track lists][Track#LIST_CODEC] — Each top level entry (a `List<Track>`) is an entry in the [album UI][melonystudios.stancements.container.custom.AlbumMenu], and each track within one list represents the same song but in different formats.<br>This will use a matcher for both `music_data.id` and `jukebox_playable`, preferring the latter.<br><pre>{@code
     /// // simple, single

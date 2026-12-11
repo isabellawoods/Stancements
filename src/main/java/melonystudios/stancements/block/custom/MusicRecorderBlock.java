@@ -4,7 +4,7 @@ import com.mojang.serialization.MapCodec;
 import melonystudios.reutilities.api.ReAPI;
 import melonystudios.stancements.Stancements;
 import melonystudios.stancements.block.STBlockStateProperties;
-import melonystudios.stancements.blockentity.BlockBasedMusicPlayer;
+import melonystudios.stancements.blockentity.BlockBasedMusicSource;
 import melonystudios.stancements.blockentity.STBlockEntities;
 import melonystudios.stancements.blockentity.custom.MusicRecorderBlockEntity;
 import melonystudios.stancements.client.network.RequestRecordingAttempt;
@@ -21,7 +21,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -52,6 +51,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Optional;
 
 public class MusicRecorderBlock extends BaseEntityBlock {
     public static final MapCodec<MusicRecorderBlock> CODEC = simpleCodec(MusicRecorderBlock::new);
@@ -102,7 +102,7 @@ public class MusicRecorderBlock extends BaseEntityBlock {
 
             if (player instanceof ServerPlayer serverPlayer) {
                 // tell the client to start the recording process, as it requires the current song in MusicManager ~isa 17-03-26
-                PacketDistributor.sendToPlayer(serverPlayer, new RequestRecordingAttempt(pos, splitStack));
+                PacketDistributor.sendToPlayer(serverPlayer, new RequestRecordingAttempt(Optional.of(pos), splitStack));
             }
 
             // known issue: taking discs out of the recorder still triggers the hand action (place blocks, use items, etc.) ~isa 18-05-26
@@ -136,25 +136,25 @@ public class MusicRecorderBlock extends BaseEntityBlock {
             BlockPos adjacentPos = pos.relative(direction);
             BlockEntity adjacentEntity = level.getBlockEntity(adjacentPos);
 
-            if (adjacentEntity instanceof BlockBasedMusicPlayer musicPlayer) {
-                var jukeboxSongs = level.registryAccess().registryOrThrow(Registries.JUKEBOX_SONG);
-                if (musicPlayer.song() == null) continue;
-                var song = jukeboxSongs.wrapAsHolder(musicPlayer.song());
+            if (adjacentEntity instanceof BlockBasedMusicSource source) {
+                Track track = source.track();
+                if (track == null) continue;
 
                 // block recording if the disc is a copy
-                if (MusicData.isCopied(musicPlayer.musicDisc())) {
+                if (MusicData.isCopied(source.musicDisc())) {
                     errorMessage = CANNOT_COPY_TEXT;
                     continue;
                 }
 
                 // block recording if the jukebox song disallows copies (in #copying_prohibited tag)
-                if (song.is(STJukeboxSongTags.COPYING_PROHIBITED)) {
+                var song = track.unwrap(level.registryAccess());
+                if (song.isPresent() && song.get().is(STJukeboxSongTags.COPYING_PROHIBITED)) {
                     errorMessage = COPYING_PROHIBITED_TEXT;
                     continue;
                 }
 
                 // finally record the disc
-                recorder.startRecording(Track.forJukeboxSong(song), true, musicPlayer.recordingDuration(), player);
+                recorder.startRecording(track, true, source.recordingDuration(), player);
                 level.setBlock(pos, state.setValue(RECORDING, true), 3);
                 level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, state));
                 return;
@@ -190,7 +190,7 @@ public class MusicRecorderBlock extends BaseEntityBlock {
         if (player != null) player.displayClientMessage(component, true);
     }
 
-    public static Component getRecordingMessage(String songName) {
+    public static MutableComponent getRecordingMessage(String songName) {
         String[] authorAndName = songName.split(I18n.get("tooltip.stancements.author_song_separator_regex"));
 
         if (authorAndName.length >= 2) {
@@ -200,7 +200,7 @@ public class MusicRecorderBlock extends BaseEntityBlock {
         }
     }
 
-    private static MutableComponent prettyPrintAuthorNames(String authorsSingle) {
+    public static MutableComponent prettyPrintAuthorNames(String authorsSingle) {
         String[] authors = authorsSingle.split(I18n.get("tooltip.stancements.authors_separator_regex"));
         MutableComponent component = Component.empty();
 

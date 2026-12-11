@@ -1,6 +1,7 @@
 package melonystudios.stancements.mixin.logo;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import melonystudios.renderslice.api.SliceComponents;
 import melonystudios.stancements.Stancements;
 import melonystudios.stancements.item.tab.STCreativeTabs;
 import net.minecraft.client.gui.GuiGraphics;
@@ -24,7 +25,7 @@ public class STCreativeModeInventoryScreenMixin extends Screen {
     }
 
     @Inject(method = "renderLabels", at = @At("HEAD"), cancellable = true)
-    protected void renderTiledStancementsLogo(GuiGraphics graphics, int mouseX, int mouseY, CallbackInfo callback) {
+    protected void stancements$renderTileableStancementsLogo(GuiGraphics graphics, int mouseX, int mouseY, CallbackInfo callback) {
         if (selectedTab == STCreativeTabs.MAIN.get() && selectedTab.showTitle()) {
             callback.cancel();
 
@@ -35,8 +36,7 @@ public class STCreativeModeInventoryScreenMixin extends Screen {
             graphics.blitSprite(Stancements.stancements("container/creative_inventory/logo_background"), 7, 5, width + 4, this.font.lineHeight + 2);
 
             // logo text
-            graphics.drawString(this.font, title, 10, 7, Stancements.ACCENT_COLOR_BACKDROP, false);
-            graphics.drawString(this.font, title, 9, 6, 0xFFFFFF, false);
+            SliceComponents.textWithDropShadow(graphics, this.font, title, 9, 6, 0xFFFFFF, Stancements.ACCENT_COLOR_BACKDROP);
             RenderSystem.disableBlend();
         }
     }

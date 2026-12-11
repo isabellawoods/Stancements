@@ -25,7 +25,7 @@ import java.util.UUID;
 @Mixin(value = StorageSoundHandler.class, remap = false)
 public class STStorageSoundHandlerMixin {
     @Inject(method = "playStorageSound(Ljava/util/UUID;Lnet/minecraft/client/resources/sounds/SoundInstance;)V", at = @At("TAIL"))
-    private static void saveToBlockingDiscs(UUID storageUuid, SoundInstance sound, CallbackInfo callback) {
+    private static void stancements$addToBlockingDiscs(UUID storageUuid, SoundInstance sound, CallbackInfo callback) {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null || !STClientOptions.MUSIC_DISCS_BLOCK_AMBIENT_MUSIC_SC.get()) return;
 

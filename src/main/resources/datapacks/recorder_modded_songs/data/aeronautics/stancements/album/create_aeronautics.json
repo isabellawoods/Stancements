@@ -1,0 +1,65 @@
+{
+  "cover_art": "aeronautics:gui/album_cover_art/create_aeronautics",
+  "description": {
+    "color": "#A0A0A0",
+    "translate": "album.aeronautics.create_aeronautics.description"
+  },
+  "link_tree": {
+    "link_tree.amazon_music": "https://music.amazon.com/albums/B0GXWRV9KR",
+    "link_tree.apple_music": "https://music.apple.com/album/create-aeronautics-original-soundtrack-ep/1894302584",
+    "link_tree.bandcamp": "https://starlotte.bandcamp.com/album/create-aeronautics-original-soundtrack",
+    "link_tree.deezer": "https://deezer.com/album/965611771",
+    "link_tree.spotify": "https://open.spotify.com/album/5RXpvvLmzdHhBNiXSk1eWa",
+    "link_tree.tidal": "https://tidal.com/album/517617933",
+    "link_tree.youtube": "https://youtube.com/playlist?list=OLAK5uy_kHuTB0U8ZY2-Hq8o5pqJq7h_cC3rc5NyQ",
+    "link_tree.youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_niSmivjJv8MM2TBVG7dwanBHAkWZa8iwA",
+
+    "link_tree.bandcamp.starlotte": "https://starlotte.bandcamp.com",
+    "link_tree.soundcloud.starlotte": "https://soundcloud.com/starlotte-117"
+  },
+  "name": {
+    "italic": true,
+    "translate": "album.aeronautics.create_aeronautics.title"
+  },
+  "songwriters": [
+    "Starlotte"
+  ],
+  "tags": [
+    "ambient",
+    "orchestral"
+  ],
+  "track_listing": [
+    [
+      {
+        "id": "aeronautics:cirrus",
+        "resolved": true
+      },
+      "aeronautics:music/cirrus"
+    ],
+    [
+      {
+        "id": "aeronautics:windstream",
+        "resolved": true
+      },
+      "aeronautics:music/windstream"
+    ],
+    [
+      {
+        "id": "aeronautics:glide",
+        "resolved": true
+      },
+      "aeronautics:music/glide"
+    ],
+    [
+      {
+        "id": "aeronautics:mammatus",
+        "resolved": true
+      },
+      "aeronautics:music/mammatus"
+    ],
+    {
+      "id": "aeronautics:cloud_skipper",
+      "resolved": true
+    }
+  ]
+}

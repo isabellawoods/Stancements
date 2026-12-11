@@ -28,4 +28,6 @@ public class STDataComponents {
             builder -> builder.persistent(TrackStorage.CODEC).networkSynchronized(TrackStorage.STREAM_CODEC).cacheEncoding());
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<InventoryRecorder>> INVENTORY_RECORDER = COMPONENTS.registerComponentType("inventory_recorder",
             builder -> builder.persistent(InventoryRecorder.CODEC).networkSynchronized(InventoryRecorder.STREAM_CODEC).cacheEncoding());
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<DelayedActionBarDisplay>> DELAYED_ACTION_BAR_DISPLAY = COMPONENTS.registerComponentType("delayed_action_bar_display",
+            builder -> builder.persistent(DelayedActionBarDisplay.CODEC).networkSynchronized(DelayedActionBarDisplay.STREAM_CODEC));
 }

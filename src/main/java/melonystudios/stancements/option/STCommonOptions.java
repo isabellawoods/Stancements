@@ -17,6 +17,13 @@ public class STCommonOptions {
     public static final ModConfigSpec.BooleanValue RECORDER_FREE_WILL = BUILDER.comment("Whether the music recorder has the right to eject discs out by itself after a certain amount of time.").translation("option.stancements.recorder_free_will").define("block.recorderFreeWill", true);
     public static final ModConfigSpec.BooleanValue RECORDED_DISC_AUTO_CONVERSION = BUILDER.comment("Whether recorded discs should try to automatically re-record themselves if they don't have an existing song.").translation("option.stancements.recorded_disc_auto_conversion").define("item.recordedDiscAutoConversion", true);
 
+    // Inventory recorder
+    public static final ModConfigSpec.IntValue ACTION_BAR_DISPLAY_DELAY_TICKS = BUILDER.comment("The amount of time, in ticks, until the text from the \"delayed action bar text\" component is shown on the player's action bar.").translation("option.stancements.action_bar_display_delay_ticks").defineInRange("item.actionBarDisplayDelayTicks", 40, 0, 1200);
+    public static final ModConfigSpec.IntValue TRACKS_PER_RECORDER_PAGE = BUILDER.comment("How many music tracks should be shown at once in the tooltips of cassette tapes and on other items with the \"track_storage\" component.").translation("option.stancements.tracks_per_recorder_page").defineInRange("item.tracksPerRecorderPage", 5, 1, 30);
+
+    // Albums
+    public static final ModConfigSpec.BooleanValue UPDATED_JUKEBOX_SONG_TOOLTIP = BUILDER.comment("Updates the look of jukebox songs in item descriptions to show the album it's included in.", "Songs not included in an album appear the same as vanilla.").translation("option.stancements.updated_jukebox_song_tooltip").define("item.updatedJukeboxSongTooltip", true);
+
     // Miscellaneous
     public static final ModConfigSpec.BooleanValue POPULATE_DYED_WATER_BUCKETS = BUILDER.comment("Whether to populate all dyed water buckets in Stancements' creative tab.").worldRestart().translation("option.stancements.populate_dyed_water_buckets").define("item.populateDyedWaterBuckets", true);
     public static final ModConfigSpec.BooleanValue ADD_ITEMS_TO_VANILLA_TABS = BUILDER.comment("Whether to add Stancements' items to vanilla creative tabs instead of its own.").worldRestart().translation("option.stancements.add_items_to_vanilla_tabs").define("item.addItemsToVanillaTabs", false);

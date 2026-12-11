@@ -5,6 +5,7 @@ import melonystudios.stancements.item.STItems;
 import melonystudios.stancements.item.custom.RecordedDiscItem;
 import melonystudios.stancements.misc.advancement.STCriteriaTriggers;
 import melonystudios.stancements.misc.modifier.ModificationContext;
+import melonystudios.stancements.misc.modifier.ModificationResult;
 import melonystudios.stancements.misc.modifier.ModificationStrategy;
 import melonystudios.stancements.misc.modifier.VinylModifier;
 import melonystudios.stancements.misc.recording.Tracks;
@@ -31,7 +32,7 @@ public abstract class STServerPlayerMixin extends Player {
     // i just deleted by only dev world for stancements while testing this... that i've had for ONE YEAR
     // ~isa 06-07-26
     @Inject(method = "showEndCredits", at = @At("HEAD"))
-    public void giveAlphaMusicDisc(CallbackInfo callback) {
+    public void stancements$grantAlphaRecordedDisc(CallbackInfo callback) {
         if (this.wonGame) return;
 
         ModificationContext context = new ModificationContext(
@@ -42,7 +43,7 @@ public abstract class STServerPlayerMixin extends Player {
                 true,
                 ticks -> {}
         );
-        var result = VinylModifier.recordingPipeline(context, ModificationStrategy.FINISH);
+        ModificationResult result = VinylModifier.recordingPipeline(context, ModificationStrategy.FINISH);
         if (context.track() != null) RecordedDiscItem.setJukeboxSong(this.level(), result.stack(), context.track(), context.copying(), false);
 
         STCriteriaTriggers.RECORD_SONG.trigger(

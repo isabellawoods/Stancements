@@ -6,18 +6,9 @@
         "transform": "on_record"
       },
       {
-        "fallback_dyes_setter": {
-          "number_of_dyes": {
-            "type": "stancements:sum",
-            "summands": [
-              1.0,
-              {
-                "type": "minecraft:binomial",
-                "n": 2.0,
-                "p": 0.75
-              }
-            ]
-          }
+        "fallback_color_setter": {
+          "color_picker": "stancements:recorded_disc",
+          "show_dyed_tooltip": false
         },
         "fallback_label_setter": {
           "range": {
@@ -27,7 +18,7 @@
           },
           "round_to_nearest": true
         },
-        "function": "stancements:style_recordable_disc"
+        "function": "stancements:style_recordable_disc/color_picker"
       }
     ]
   },

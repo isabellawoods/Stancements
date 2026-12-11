@@ -6,7 +6,7 @@ import io.netty.buffer.ByteBuf;
 import melonystudios.stancements.Stancements;
 import melonystudios.stancements.component.STDataComponents;
 import melonystudios.stancements.misc.recording.Track;
-import net.minecraft.ChatFormatting;
+import melonystudios.stancements.option.STCommonOptions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -14,39 +14,71 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
-public record TrackStorage(List<Track> tracklist, int capacity) implements TooltipComponent {
+public record TrackStorage(List<Track> tracklist, int capacity, int page) implements TooltipComponent {
     public static final Codec<TrackStorage> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Track.LIST_CODEC.fieldOf("tracklist").forGetter(TrackStorage::tracklist),
             ExtraCodecs.NON_NEGATIVE_INT.fieldOf("capacity").forGetter(TrackStorage::capacity)
-    ).apply(instance, TrackStorage::new));
+    ).apply(instance, (tracklist, capacity) -> new TrackStorage(tracklist, capacity, capacity > 0 && !tracklist.isEmpty() ? getPageCount(tracklist.size()) : 0)));
     public static final StreamCodec<ByteBuf, TrackStorage> STREAM_CODEC = StreamCodec.composite(
             Track.STREAM_CODEC.apply(ByteBufCodecs.list()),
             TrackStorage::tracklist,
             ByteBufCodecs.VAR_INT,
             TrackStorage::capacity,
-            TrackStorage::new
+            (tracklist, capacity) -> new TrackStorage(tracklist, capacity, capacity > 0 && !tracklist.isEmpty() ? getPageCount(tracklist.size()) : 0)
     );
-    public static final TrackStorage DEFAULT_15 = new TrackStorage(List.of(), 15);
-    public static final TrackStorage DEFAULT_30 = new TrackStorage(List.of(), 30);
-    public static final int TEXT_COLOR = 0xFDF4FE;
+    public static final TrackStorage DEFAULT_15 = new TrackStorage(List.of(), 15, 0);
+    public static final TrackStorage DEFAULT_30 = new TrackStorage(List.of(), 30, 0);
+    public static final int UNRESOLVED_TEXT_COLOR = 0xFDF4FE;
+    public static final int RESOLVED_TEXT_COLOR = 0xF89BDD;
 
     public static ItemStack store(ItemStack stack, Track track) {
         TrackStorage storage = stack.get(STDataComponents.TRACK_STORAGE);
         if (storage == null) {
-            stack.set(STDataComponents.TRACK_STORAGE, new TrackStorage(List.of(track), 15));
+            stack.set(STDataComponents.TRACK_STORAGE, new TrackStorage(List.of(track), 15, 0));
         } else if (storage.tracklist().size() < storage.capacity()) {
             List<Track> tracklist = new ArrayList<>(storage.tracklist());
             tracklist.add(track);
-            stack.set(STDataComponents.TRACK_STORAGE, new TrackStorage(List.copyOf(tracklist), storage.capacity()));
+            int page = getPageCount(storage) == storage.page() ? getPageCount(tracklist.size()) : storage.page();
+            stack.set(STDataComponents.TRACK_STORAGE, new TrackStorage(tracklist, storage.capacity(), page));
         }
         return stack;
+    }
+
+    public static boolean isPaginated(TrackStorage storage) {
+        return storage != null && storage.capacity() > 0 && !storage.tracklist().isEmpty();
+    }
+
+    public static int getPageCount(TrackStorage storage) {
+        return isPaginated(storage) ? getPageCount(storage.tracklist().size()) : 0;
+    }
+
+    public static int getPageCount(int tracks) {
+        return Mth.ceil((float) tracks / STCommonOptions.TRACKS_PER_RECORDER_PAGE.get());
+    }
+
+    public static void turnPage(ItemStack stack, boolean backwards) {
+        TrackStorage storage = stack.get(STDataComponents.TRACK_STORAGE);
+        if (!isPaginated(storage)) return;
+
+        int totalPages = getPageCount(storage);
+        if (backwards) {
+            stack.set(STDataComponents.TRACK_STORAGE, new TrackStorage(List.copyOf(storage.tracklist()), storage.capacity(),
+                    storage.page() - 1 <= 0 ? totalPages : storage.page() - 1
+            ));
+        } else {
+            stack.set(STDataComponents.TRACK_STORAGE, new TrackStorage(List.copyOf(storage.tracklist()), storage.capacity(),
+                    storage.page() + 1 > totalPages ? 1 : storage.page() + 1
+            ));
+        }
     }
 
     public static boolean isFull(ItemStack storageStack) {
@@ -58,33 +90,21 @@ public record TrackStorage(List<Track> tracklist, int capacity) implements Toolt
         return this.tracklist().size() >= this.capacity();
     }
 
-    public List<MutableComponent> getLinesToDisplay(Level level, boolean showAll, int maxLinesBeforeCollapsing) {
+    public List<MutableComponent> getLinesToDisplay(Level level, int maxLinesBeforeCollapsing) {
         var jukeboxSongs = level.registryAccess().registryOrThrow(Registries.JUKEBOX_SONG);
 
-        if (showAll || this.tracklist().size() <= maxLinesBeforeCollapsing) {
-            return this.tracklist().stream()
-                    .map(track -> track.displayName(jukeboxSongs))
-                    .toList();
-        } else {
-            List<MutableComponent> lines = new ArrayList<>();
-            for (int i = 0; i < maxLinesBeforeCollapsing; i++) {
-                lines.add(this.tracklist().get(i).displayName(jukeboxSongs));
-            }
-
-            lines.add(Component.translatable(
-                    "tooltip.stancements.inventory_recorder.hold_shift",
-                    Component.literal(Integer.toString(this.tracklist().size() - maxLinesBeforeCollapsing)).withStyle(ChatFormatting.UNDERLINE)
-            ).withStyle(ChatFormatting.BOLD));
-            return lines;
+        List<MutableComponent> lines = new ArrayList<>();
+        int offset = Math.clamp(this.page() - 1, 0, Integer.MAX_VALUE) * maxLinesBeforeCollapsing;
+        for (int i = offset; i < Math.min(offset + maxLinesBeforeCollapsing, this.tracklist().size()); i++) {
+            lines.add(this.tracklist().get(i).displayName(jukeboxSongs));
         }
+
+        return lines;
     }
 
-    public int getLineCountForHeight(boolean showAll, int maxLinesBeforeCollapsing) {
-        if (showAll || this.tracklist().size() <= maxLinesBeforeCollapsing) {
-            return this.tracklist().size();
-        } else {
-            return maxLinesBeforeCollapsing + 1;
-        }
+    public int getLineCountForHeight(int maxLinesBeforeCollapsing) {
+        int offset = Math.clamp(this.page() - 1, 0, Integer.MAX_VALUE) * maxLinesBeforeCollapsing;
+        return Math.clamp(this.tracklist().size() - offset, 0, maxLinesBeforeCollapsing);
     }
 
     public Component getFullnessText() {
@@ -109,5 +129,10 @@ public record TrackStorage(List<Track> tracklist, int capacity) implements Toolt
             suffix = "_near_full";
         }
         return Stancements.stancements("container/inventory_recorder/storage_capacity_fill" + suffix);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.tracklist(), this.capacity());
     }
 }
