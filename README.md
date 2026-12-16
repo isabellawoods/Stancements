@@ -1,4 +1,4 @@
-<div style="align-content: center; text-align: center">
+<div align="center">
   <img src="assets/banner_1170x500.png" alt="A banner with Stancements' wide logo. Background screenshot taken in the Mellomedley [1.21.1] instance."/>
 
 *For NeoForge 1.21.1*
@@ -19,7 +19,34 @@
 
 Many features from this mod were, are and will be taken from my other mods, since I plan to merge all "slightly useful but not random" features to reduce clutter and increase maintainability.
 
-### Original mods
+### Music recorder
+<div align="center">
+  <img src="assets/readme_music_recorder.png" width="250"/>
+</div>
+
+A block that allows you to record music playing for you with **Vinyl Discs** (with limited mod support).
+
+You can also create copies of existing music discs by placing the recorder besides a Jukebox and playing the disc, although ambient music takes priority. Jukebox Upgrades from *Sophisticated Backpacks/Storage* also work for this.
+
+### Crop pots
+<div align="center">
+  <img src="assets/readme_crop_pots.png" width="250"/>
+</div>
+
+A small terracotta pot that can grow most vanilla crops. Crops are harvested by right-clicking, but **hopping crop pots** will do this automatically when grown.
+
+If placed on top of a chest (or any other container), the drops will instead be placed inside it if possible.
+
+### Tagging rails and tags
+<div align="center">
+  <img src="assets/readme_tagging_rails.png" width="250"/>
+</div>
+
+**Tagging rails** are a detector rail variant that only triggers when a minecart has a tag of the same color as it, or if the minecart has no tags. **Tags** can be placed on minecarts by right-clicking or by dispenser, and are removed using shears.
+
+*(tags don't render on minecarts because i'm lazy and never added it, it only shows up on Jade)*
+
+## Original mods
 This is a list of the mods I've pulled ideas from, including some that I might add in the future:
 - ***Melony Additions***: Some blocks, like the missing blocks and *Classic* wool colors will be added with more features;
 - ***Melony Lib***: Various feature backports and tags (still need to set a boundary between features for this mod and ***Stackports***);
