@@ -21,9 +21,13 @@ issueTrackerURL="https://github.com/isabellawoods/Stancements/issues" #optional
     # A URL to query for updates for this mod. See the JSON update specification https://docs.neoforged.net/docs/misc/updatechecker/
     updateJSONURL="https://raw.githubusercontent.com/isabellawoods/Informational-Mod-Features/refs/heads/main/.versioncheck/${mod_id}.json" #optional
     # A URL for the "homepage" for this mod, displayed in the mod UI
-    displayURL="https://github.com/isabellawoods/Stancements/releases" #optional
+    displayURL="https://modrinth.com/mod/stancements" #optional
     # A file name (in the root of the mod JAR) containing a logo for display
     logoFile="${mod_id}.png" #optional
+    # A file name (in the JAR root) or an identifier containing the banner for display in the updated mod list screen
+    bannerFile="${mod_id}.png" #optional
+    # A file name (in the JAR root) or an identifier containing the icon for display in the mod entry widget
+    iconFile="${mod_id}:icon.png" #optional
     # Whether the logo is blurry when viewed from up close
     logoBlur=false #optional
     # A text field displayed in the mod UI
@@ -41,7 +45,7 @@ issueTrackerURL="https://github.com/isabellawoods/Stancements/issues" #optional
     catalogueBackground="assets/${mod_id}/textures/gui/catalogue_background.png"
     # A list of links to be displayed in Forged Mod Menu's mods screen
     modMenuLinks=[
-        "modmenu.source=https://github.com/isabellawoods/Stancements/tree/neoforge-26.1",
+        "modmenu.source=https://github.com/isabellawoods/Stancements/tree/neoforge-26.1.2",
         "modmenu.github_releases=https://github.com/isabellawoods/Stancements/releases",
         "reutilities.link.changelogs=https://github.com/isabellawoods/Informational-Mod-Features/tree/main/Stancements/Changelogs"
     ]
@@ -92,7 +96,7 @@ issueTrackerURL="https://github.com/isabellawoods/Stancements/issues" #optional
 #[[dependencies.${mod_id}]]
 #    modId="reutilities"
 #    type="required"
-#    versionRange="[2.5.0,),(,2.6.0)"
+#    versionRange="[2.6.0,)"
 #    ordering="NONE"
 #    side="BOTH"
 

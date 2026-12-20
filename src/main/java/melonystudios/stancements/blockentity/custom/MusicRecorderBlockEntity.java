@@ -2,7 +2,7 @@ package melonystudios.stancements.blockentity.custom;
 
 import melonystudios.stancements.block.STBlockStateProperties;
 import melonystudios.stancements.block.custom.MusicRecorderBlock;
-import melonystudios.stancements.blockentity.BlockBasedMusicPlayer;
+import melonystudios.stancements.blockentity.BlockBasedMusicSource;
 import melonystudios.stancements.blockentity.STBlockEntities;
 import melonystudios.stancements.component.STDataComponents;
 import melonystudios.stancements.item.custom.RecordedDiscItem;
@@ -44,7 +44,7 @@ public class MusicRecorderBlockEntity extends BlockEntity implements Clearable, 
     private ItemStack discStack = ItemStack.EMPTY;
     @Nullable
     private Track track;
-    private int ticksUntilFinishedRecording = BlockBasedMusicPlayer.DEFAULT_TICKS_UNTIL_FINISHED;
+    private int ticksUntilFinishedRecording = BlockBasedMusicSource.DEFAULT_TICKS_UNTIL_FINISHED;
     private int ticksUntilEjection = DEFAULT_TICKS_UNTIL_EJECTION;
     private EntityReference<Player> recorderPlayer;
     private boolean copying;
@@ -58,7 +58,7 @@ public class MusicRecorderBlockEntity extends BlockEntity implements Clearable, 
     }
 
     public void startRecording(@Nullable Track track, boolean copying, @Nullable Player recorderPlayer) {
-        this.startRecording(track, copying, track == null ? BlockBasedMusicPlayer.DEFAULT_TICKS_UNTIL_FINISHED : STCommonOptions.DEFAULT_RECORDING_DURATION.get(), recorderPlayer);
+        this.startRecording(track, copying, track == null ? BlockBasedMusicSource.DEFAULT_TICKS_UNTIL_FINISHED : STCommonOptions.DEFAULT_RECORDING_DURATION.get(), recorderPlayer);
     }
 
     public void startRecording(@Nullable Track track, boolean copying, int recordingDuration, @Nullable Player recorderPlayer) {
@@ -106,7 +106,7 @@ public class MusicRecorderBlockEntity extends BlockEntity implements Clearable, 
         this.insertDisc(stack);
         this.track = null;
         if (canceled) this.recorderPlayer = null;
-        this.ticksUntilFinishedRecording = BlockBasedMusicPlayer.DEFAULT_TICKS_UNTIL_FINISHED;
+        this.ticksUntilFinishedRecording = BlockBasedMusicSource.DEFAULT_TICKS_UNTIL_FINISHED;
         if (!STCommonOptions.RECORDER_FREE_WILL.get()) this.ticksUntilEjection = DEFAULT_TICKS_UNTIL_EJECTION;
         this.copying = false;
         this.setChanged();
@@ -170,7 +170,7 @@ public class MusicRecorderBlockEntity extends BlockEntity implements Clearable, 
         if (!discStack.isEmpty()) this.insertDisc(discStack);
 
         TagUpdateManager.readRecorderTrack(input, this.getBlockPos(), track -> this.track = track);
-        this.ticksUntilFinishedRecording = input.getIntOr("ticks_until_finished_recording", BlockBasedMusicPlayer.DEFAULT_TICKS_UNTIL_FINISHED);
+        this.ticksUntilFinishedRecording = input.getIntOr("ticks_until_finished_recording", BlockBasedMusicSource.DEFAULT_TICKS_UNTIL_FINISHED);
         this.ticksUntilEjection = input.getIntOr("ticks_until_ejection", DEFAULT_TICKS_UNTIL_EJECTION);
 
         String copyingTag = "copying";

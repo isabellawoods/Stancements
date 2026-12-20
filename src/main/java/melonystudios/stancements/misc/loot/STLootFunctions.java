@@ -15,7 +15,7 @@ public class STLootFunctions {
 
     public static final DeferredHolder<MapCodec<? extends LootItemFunction>, MapCodec<SetRandomLabelFunction>> SET_RANDOM_LABEL = FUNCTIONS.register("set_random_label",
             () -> SetRandomLabelFunction.CODEC);
-    public static final DeferredHolder<MapCodec<? extends LootItemFunction>, MapCodec<StyleRecordableDiscFunction>> STYLE_RECORDABLE_DISC = FUNCTIONS.register("style_recordable_disc",
+    public static final DeferredHolder<MapCodec<? extends LootItemFunction>, MapCodec<StyleRecordableDiscFunction>> STYLE_RECORDABLE_DISC = FUNCTIONS.register("style_recordable_disc/dye_color",
             () -> StyleRecordableDiscFunction.CODEC);
     public static final DeferredHolder<MapCodec<? extends LootItemFunction>, MapCodec<TransformRecordableFunction>> TRANSFORM_RECORDABLE = FUNCTIONS.register("transform_recordable",
             () -> TransformRecordableFunction.CODEC);

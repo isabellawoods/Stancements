@@ -1,0 +1,37 @@
+{
+  "cover_art": "aether_ii:gui/album_cover_art/the_aether_ii",
+  "description": {
+    "color": "#A0A0A0",
+    "translate": "album.aether_ii.ascending_dawn.description"
+  },
+  "link_tree": {
+    "link_tree.apple_music": "https://music.apple.com/album/ascending-dawn-single/553887148",
+    "link_tree.bandcamp": "https://emilevankrieken.bandcamp.com/track/ascending-dawn",
+    "link_tree.deezer": "https://deezer.com/album/7026875",
+    "link_tree.soundcloud": "https://soundcloud.com/emile-van-krieken/sets/aether-1",
+    "link_tree.spotify": "https://open.spotify.com/album/5q8LowT7JqxHVnSNcA3u5C",
+    "link_tree.youtube": "https://youtube.com/playlist?list=OLAK5uy_lBwbWtDKDgNpULKRHnCboHHqrZk7Gmlv8",
+    "link_tree.youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_mnE-UJoykc9QuNPxCMxhEokbzg_kQYeqs",
+
+    "link_tree.bandcamp.emile_van_krieken": "https://emilevankrieken.bandcamp.com",
+    "link_tree.soundcloud.emile_van_krieken": "https://soundcloud.com/emile-van-krieken"
+  },
+  "name": {
+    "italic": true,
+    "translate": "album.aether_ii.ascending_dawn.title"
+  },
+  "songwriters": [
+    "Emile van Krieken"
+  ],
+  "tags": [
+    "dubstep",
+    "orchestral",
+    "instrumental"
+  ],
+  "track_listing": [
+    {
+      "id": "aether_ii:ascending_dawn",
+      "resolved": true
+    }
+  ]
+}

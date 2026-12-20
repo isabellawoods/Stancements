@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class STSounds {
     public static final DeferredRegister<SoundEvent> STANCEMENTS = DeferredRegister.create(Registries.SOUND_EVENT, Stancements.MOD_ID);
-    public static final DeferredRegister<SoundEvent> MINECRAFT = DeferredRegister.create(Registries.SOUND_EVENT, "minecraft");
+    public static final DeferredRegister<SoundEvent> MINECRAFT = DeferredRegister.create(Registries.SOUND_EVENT, Identifier.DEFAULT_NAMESPACE);
 
     // Blocks
     public static final DeferredHolder<SoundEvent, SoundEvent> DYE_ITEM = STANCEMENTS.register("block.cauldron.dye", () -> SoundEvent.createVariableRangeEvent(Stancements.stancements("block.cauldron.dye")));

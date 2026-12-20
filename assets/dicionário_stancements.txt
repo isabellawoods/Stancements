@@ -1,0 +1,4 @@
+Português:
+- "Jukebox song" → "Faixa-jukebox" (plural: faixas-jukebox);
+- "Recorded disc style" → "Estilo de disco";
+- "Track" → "Trilha".

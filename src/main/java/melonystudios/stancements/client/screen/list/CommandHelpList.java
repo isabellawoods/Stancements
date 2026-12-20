@@ -82,9 +82,9 @@ public class CommandHelpList extends ObjectSelectionList<CommandHelpList.Entry> 
         @Override
         public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float partialTicks) {
             if (this.centered) {
-                graphics.centeredText(CommandHelpList.this.minecraft.font, this.text, CommandHelpList.this.getWidth() / 2, this.getY() + this.getHeight() / 2 - 9 / 2, 0xFFFFFFFF);
+                graphics.centeredText(CommandHelpList.this.minecraft.font, this.text, CommandHelpList.this.getWidth() / 2, this.getY() + this.getHeight() / 2 - 9 / 2, ARGB.opaque(0xFFFFFF));
             } else {
-                graphics.text(CommandHelpList.this.minecraft.font, this.text, this.getContentX() + 2, this.getY() + this.getHeight() / 2 - 9 / 2, 0xFFFFFFFF);
+                graphics.text(CommandHelpList.this.minecraft.font, this.text, this.getContentX() + 2, this.getY() + this.getHeight() / 2 - 9 / 2, ARGB.opaque(0xFFFFFF));
             }
         }
     }

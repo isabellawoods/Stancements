@@ -27,7 +27,7 @@ import org.spongepowered.asm.mixin.Unique;
 @Mixin(AbstractMinecart.class)
 public abstract class STAbstractMinecartMixin extends VehicleEntity {
     @Unique
-    private int gildedSpeedBuildup = 0;
+    private int stancements$gildedSpeedBuildup = 0;
 
     public STAbstractMinecartMixin(EntityType<?> type, Level level) {
         super(type, level);
@@ -73,27 +73,27 @@ public abstract class STAbstractMinecartMixin extends VehicleEntity {
 
     /*
     @Inject(method = "moveMinecartOnRail", at = @At("HEAD"), remap = false)
-    public void updateMaxSpeedOnRail(BlockPos pos, CallbackInfo callback) {
+    public void stancements$applySpeedIncrease(BlockPos pos, CallbackInfo callback) {
         BlockState state = this.level().getBlockState(pos);
         float speedMultiplier = STCommonOptions.GILDED_RAIL_SPEED_MULTIPLIER.get().floatValue();
         int accelerationTime = STCommonOptions.GILDED_RAIL_ACCELERATION_TIME.get();
 
-        if (state.getBlock() instanceof GildedRailBlock) this.gildedSpeedBuildup = Mth.clamp(this.gildedSpeedBuildup + 5, 0, accelerationTime);
-        else this.gildedSpeedBuildup = Mth.clamp(this.gildedSpeedBuildup - 5, 0, accelerationTime);
+        if (state.getBlock() instanceof GildedRailBlock) this.stancements$gildedSpeedBuildup = Mth.clamp(this.stancements$gildedSpeedBuildup + 5, 0, accelerationTime);
+        else this.stancements$gildedSpeedBuildup = Mth.clamp(this.stancements$gildedSpeedBuildup - 5, 0, accelerationTime);
 
-        if (this.gildedSpeedBuildup > 0) this.setCurrentCartSpeedCapOnRail(this.getMaxCartSpeedOnRail() * Math.max(speedMultiplier, speedMultiplier * ((float) this.gildedSpeedBuildup / accelerationTime)));
+        if (this.stancements$gildedSpeedBuildup > 0) this.setCurrentCartSpeedCapOnRail(this.getMaxCartSpeedOnRail() * Math.max(speedMultiplier, speedMultiplier * ((float) this.stancements$gildedSpeedBuildup / accelerationTime)));
         else this.setCurrentCartSpeedCapOnRail(this.getMaxCartSpeedOnRail());
     }
 
     @ModifyArg(method = "getMaxSpeedWithRail", at = @At(value = "INVOKE", target = "Ljava/lang/Math;min(FF)F", ordinal = 0), index = 0)
-    public float maintainSpeedAfterLeavingGilded(float railMaxSpeed, @Local BlockState state, @Local BlockPos pos) {
+    public float stancements$maintainSpeedAfterLeaving(float railMaxSpeed, @Local BlockState state, @Local BlockPos pos) {
         BaseRailBlock rail = (BaseRailBlock) state.getBlock();
-        return this.gildedSpeedBuildup > 0 ? rail.getRailMaxSpeed(state, this.level(), pos, this.minecart()) * (rail.getRailDirection(state, this.level(), pos, this.minecart()).isSlope() ? 1 : STCommonOptions.GILDED_RAIL_SPEED_MULTIPLIER.get().floatValue()) : railMaxSpeed;
+        return this.stancements$gildedSpeedBuildup > 0 ? rail.getRailMaxSpeed(state, this.level(), pos, this.minecart()) * (rail.getRailDirection(state, this.level(), pos, this.minecart()).isSlope() ? 1 : STCommonOptions.GILDED_RAIL_SPEED_MULTIPLIER.get().floatValue()) : railMaxSpeed;
     }
 
     @Override
     public float getMaxCartSpeedOnRail() {
-        return this.gildedSpeedBuildup > 0 ? STCommonOptions.GILDED_RAIL_SPEED_MULTIPLIER.get().floatValue() : IAbstractMinecartExtension.super.getMaxCartSpeedOnRail();
+        return this.stancements$gildedSpeedBuildup > 0 ? STCommonOptions.GILDED_RAIL_SPEED_MULTIPLIER.get().floatValue() : IAbstractMinecartExtension.super.getMaxCartSpeedOnRail();
     }
     */
 

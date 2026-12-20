@@ -5,10 +5,12 @@ import melonystudios.stancements.item.custom.DyedWaterBucketItem;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import org.jspecify.annotations.Nullable;
 
 public class DyedWaterCauldronBlockEntity extends BlockEntity {
     private int dyedWaterColor = DyedWaterBucketItem.DEFAULT_WATER_COLOR;
@@ -27,6 +29,12 @@ public class DyedWaterCauldronBlockEntity extends BlockEntity {
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         this.setWaterColor(input.getIntOr("dyed_water_color", DyedWaterBucketItem.DEFAULT_WATER_COLOR));
+    }
+
+    @Override
+    @Nullable
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     public int getWaterColor() {

@@ -20,7 +20,7 @@ public abstract class STMinecartChestMixin extends AbstractMinecart {
     }
 
     @Inject(method = "interact", at = @At("HEAD"), cancellable = true)
-    public void tagOrShearMinecart(Player player, InteractionHand hand, Vec3 location, CallbackInfoReturnable<InteractionResult> callback) {
+    public void stancements$tagOrShearMinecart(Player player, InteractionHand hand, Vec3 location, CallbackInfoReturnable<InteractionResult> callback) {
         InteractionResult superResult = super.interact(player, hand, location);
         if (superResult.consumesAction()) callback.setReturnValue(superResult);
     }

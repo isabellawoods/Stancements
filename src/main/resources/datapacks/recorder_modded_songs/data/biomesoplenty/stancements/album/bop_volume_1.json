@@ -1,0 +1,87 @@
+{
+  "cover_art": "biomesoplenty:gui/album_cover_art/bop_volume_1",
+  "description": {
+    "color": "#A0A0A0",
+    "translate": "album.biomesoplenty.bop_volume_1.description"
+  },
+  "link_tree": {
+    "link_tree.apple_music": "https://music.apple.com/album/bop-volume-1/1582392839",
+    "link_tree.bandcamp": "https://ludocrypt.bandcamp.com/album/bop-volume-1",
+    "link_tree.deezer": "https://deezer.com/album/253548292",
+    "link_tree.spotify": "https://open.spotify.com/album/1MfW90K0rjTdMja0MOFRCN",
+    "link_tree.tidal": "https://tidal.com/album/bop-volume-1/194984008",
+    "link_tree.youtube": "https://youtube.com/playlist?list=OLAK5uy_nZWYh2FtDZMc1qyJ0gKlnGnU16edeDuFg",
+    "link_tree.youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_n-69LZxYNpKCZvBxsfAJ3gxgskMyOevbc",
+
+    "link_tree.bandcamp.ludocrypt": "https://ludocrypt.bandcamp.com",
+    "link_tree.soundcloud.ludocrypt": "https://soundcloud.com/ludocrypt"
+  },
+  "name": {
+    "italic": true,
+    "translate": "album.biomesoplenty.bop_volume_1.title"
+  },
+  "songwriters": [
+    "LudoCrypt"
+  ],
+  "tags": [
+    "ambient",
+    "electronic"
+  ],
+  "track_listing": [
+    {
+      "id": "ludocrypt:bop_volume_1/rats_with_hats",
+      "resolved": true
+    },
+    [
+      {
+        "id": "biomesoplenty:game/nether/cortisol",
+        "resolved": true
+      },
+      "biomesoplenty:music/game/nether/cortisol"
+    ],
+    {
+      "id": "ludocrypt:bop_volume_1/grog",
+      "resolved": true
+    },
+    {
+      "id": "ludocrypt:bop_volume_1/mourning_cubes",
+      "resolved": true
+    },
+    [
+      {
+        "id": "biomesoplenty:game/nether/redhead",
+        "resolved": true
+      },
+      "biomesoplenty:music/game/nether/redhead"
+    ],
+    [
+      {
+        "id": "biomesoplenty:game/nether/timber",
+        "resolved": true
+      },
+      "biomesoplenty:music/game/nether/timber"
+    ],
+    [
+      {
+        "id": "biomesoplenty:game/nether/mesh",
+        "resolved": true
+      },
+      "biomesoplenty:music/game/nether/mesh"
+    ],
+    {
+      "id": "ludocrypt:bop_volume_1/breathing_corridor",
+      "resolved": true
+    },
+    {
+      "id": "ludocrypt:bop_volume_1/frog",
+      "resolved": true
+    },
+    [
+      {
+        "id": "biomesoplenty:game/nether/blot",
+        "resolved": true
+      },
+      "biomesoplenty:music/game/nether/blot"
+    ]
+  ]
+}

@@ -1,7 +1,7 @@
 package melonystudios.stancements.network;
 
-import io.netty.buffer.ByteBuf;
 import melonystudios.stancements.Stancements;
+import melonystudios.stancements.misc.recording.MusicVolumes;
 import melonystudios.stancements.misc.recording.Track;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -15,10 +15,10 @@ import java.util.Optional;
 
 /// ### This is a payload directed towards the *server*.
 /// Attempts to start a recording of:
-/// 1. The song playing on the client's [`MusicManager`][melonystudios.stancements.mixin.recorder.CurrentMusicAccessor];
+/// 1. The song playing on the [client's music station][melonystudios.stancements.client.ClientMusicStation];
 /// 2. The music disc playing on an adjacent jukebox.
 /// @param position The in-world position of the recorder (assuming it is in the same dimension).
-/// @param recordableDisc The item stack (any item with the [`recording_turns_into` component][melonystudios.stancements.component.STDataComponents#RECORDABLE_TRANSFORM] inserted into the recorder.
+/// @param recordableDisc The item stack (any item with the [`recordable_transform`][melonystudios.stancements.component.STDataComponents#RECORDABLE_TRANSFORM] component) inserted into the recorder.
 /// @param clientTrack An *optional* music [track][Track] indicating the song playing to the client.
 /// @param volumes Whether the "Master Volume", "Music" and "Jukebox/Note Block" sound sliders allow sounds to be played.
 public record StartRecordingAttempt(BlockPos position, ItemStack recordableDisc, Optional<Track> clientTrack, MusicVolumes volumes) implements CustomPacketPayload {
@@ -39,17 +39,5 @@ public record StartRecordingAttempt(BlockPos position, ItemStack recordableDisc,
     @NonNull
     public Type<? extends CustomPacketPayload> type() {
         return TYPE;
-    }
-
-    public record MusicVolumes(boolean master, boolean music, boolean records) {
-        public static final StreamCodec<ByteBuf, MusicVolumes> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.BOOL,
-                MusicVolumes::master,
-                ByteBufCodecs.BOOL,
-                MusicVolumes::music,
-                ByteBufCodecs.BOOL,
-                MusicVolumes::records,
-                MusicVolumes::new
-        );
     }
 }

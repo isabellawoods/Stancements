@@ -1,0 +1,47 @@
+{
+  "cover_art": "biomesoplenty:gui/album_cover_art/traversia",
+  "description": {
+    "color": "#A0A0A0",
+    "translate": "album.biomesoplenty.traversia.description"
+  },
+  "link_tree": {
+    "link_tree.bandcamp": "https://timrurkowski.bandcamp.com/album/traversia",
+
+    "link_tree.own_website.tim_rurkowski": "https://www.timrurkowski.com/",
+    "link_tree.bandcamp.tim_rurkowski": "https://timrurkowski.bandcamp.com",
+    "link_tree.soundcloud.tim_rurkowski": "https://soundcloud.com/trurkowski"
+  },
+  "name": {
+    "italic": true,
+    "translate": "album.biomesoplenty.traversia.title"
+  },
+  "songwriters": [
+    "Tim Rurkowski"
+  ],
+  "tags": [
+    "ambient",
+    "orchestral"
+  ],
+  "track_listing": [
+    {
+      "id": "biomesoplenty:wanderer",
+      "resolved": true
+    },
+    {
+      "id": "timrurkowski:traversia/elictis_flats",
+      "resolved": true
+    },
+    {
+      "id": "timrurkowski:traversia/arborus",
+      "resolved": true
+    },
+    {
+      "id": "timrurkowski:traversia/twelveave_meadow",
+      "resolved": true
+    },
+    {
+      "id": "timrurkowski:traversia/jagged_slope",
+      "resolved": true
+    }
+  ]
+}

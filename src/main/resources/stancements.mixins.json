@@ -5,8 +5,12 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "BlockBehaviourIDAccessor",
+    "album.STEngravedDiscMixin",
+    "album.STJukeboxPlayableMixin",
+    "recorder.JukeboxSongHolderAccessor",
     "recorder.STBackpackBlockEntityMixin",
     "recorder.STJukeboxBlockEntityMixin",
+    "recorder.STMusicBlockEntityMixin",
     "recorder.STServerPlayerMixin",
     "recorder.STStorageBlockEntityMixin",
     "tagging.STAbstractMinecartMixin",

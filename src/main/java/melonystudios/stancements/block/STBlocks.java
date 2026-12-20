@@ -22,19 +22,19 @@ public class STBlocks {
 
     // Decorative
     // Shelves
-    public static final DeferredBlock<Block> OAK_SHELF = BLOCKS.registerBlock("oak_shelf", properties -> new STShelfBlock(ofFullCopy(properties, Blocks.OAK_PLANKS)));
-    public static final DeferredBlock<Block> SPRUCE_SHELF = BLOCKS.registerBlock("spruce_shelf", properties -> new STShelfBlock(ofFullCopy(properties, Blocks.SPRUCE_PLANKS)));
-    public static final DeferredBlock<Block> BIRCH_SHELF = BLOCKS.registerBlock("birch_shelf", properties -> new STShelfBlock(ofFullCopy(properties, Blocks.BIRCH_PLANKS)));
-    public static final DeferredBlock<Block> JUNGLE_SHELF = BLOCKS.registerBlock("jungle_shelf", properties -> new STShelfBlock(ofFullCopy(properties, Blocks.JUNGLE_PLANKS)));
-    public static final DeferredBlock<Block> ACACIA_SHELF = BLOCKS.registerBlock("acacia_shelf", properties -> new STShelfBlock(ofFullCopy(properties, Blocks.ACACIA_PLANKS)));
-    public static final DeferredBlock<Block> DARK_OAK_SHELF = BLOCKS.registerBlock("dark_oak_shelf", properties -> new STShelfBlock(ofFullCopy(properties, Blocks.DARK_OAK_PLANKS)));
-    public static final DeferredBlock<Block> MANGROVE_SHELF = BLOCKS.registerBlock("mangrove_shelf", properties -> new STShelfBlock(ofFullCopy(properties, Blocks.MANGROVE_PLANKS)));
-    public static final DeferredBlock<Block> CHERRY_SHELF = BLOCKS.registerBlock("cherry_shelf", properties -> new STShelfBlock(ofFullCopy(properties, Blocks.CHERRY_PLANKS)));
-    public static final DeferredBlock<Block> PALE_OAK_SHELF = BLOCKS.registerBlock("pale_oak_shelf", properties -> new STShelfBlock(ofFullCopy(properties, Blocks.PALE_OAK_PLANKS)));
-    public static final DeferredBlock<Block> POPLAR_SHELF = BLOCKS.registerBlock("poplar_shelf", properties -> new STShelfBlock(ofFullCopy(properties, Blocks.OAK_PLANKS).mapColor(MapColor.COLOR_LIGHT_GRAY)));
-    public static final DeferredBlock<Block> BAMBOO_SHELF = BLOCKS.registerBlock("bamboo_shelf", properties -> new STShelfBlock(ofFullCopy(properties, Blocks.BAMBOO_PLANKS)));
-    public static final DeferredBlock<Block> CRIMSON_SHELF = BLOCKS.registerBlock("crimson_shelf", properties -> new STShelfBlock(ofFullCopy(properties, Blocks.CRIMSON_PLANKS)));
-    public static final DeferredBlock<Block> WARPED_SHELF = BLOCKS.registerBlock("warped_shelf", properties -> new STShelfBlock(ofFullCopy(properties, Blocks.WARPED_PLANKS)));
+    public static final DeferredBlock<Block> OAK_SHELF = BLOCKS.registerBlock("oak_shelf", properties -> new SupportShelfBlock(ofFullCopy(properties, Blocks.OAK_PLANKS)));
+    public static final DeferredBlock<Block> SPRUCE_SHELF = BLOCKS.registerBlock("spruce_shelf", properties -> new SupportShelfBlock(ofFullCopy(properties, Blocks.SPRUCE_PLANKS)));
+    public static final DeferredBlock<Block> BIRCH_SHELF = BLOCKS.registerBlock("birch_shelf", properties -> new SupportShelfBlock(ofFullCopy(properties, Blocks.BIRCH_PLANKS)));
+    public static final DeferredBlock<Block> JUNGLE_SHELF = BLOCKS.registerBlock("jungle_shelf", properties -> new SupportShelfBlock(ofFullCopy(properties, Blocks.JUNGLE_PLANKS)));
+    public static final DeferredBlock<Block> ACACIA_SHELF = BLOCKS.registerBlock("acacia_shelf", properties -> new SupportShelfBlock(ofFullCopy(properties, Blocks.ACACIA_PLANKS)));
+    public static final DeferredBlock<Block> DARK_OAK_SHELF = BLOCKS.registerBlock("dark_oak_shelf", properties -> new SupportShelfBlock(ofFullCopy(properties, Blocks.DARK_OAK_PLANKS)));
+    public static final DeferredBlock<Block> MANGROVE_SHELF = BLOCKS.registerBlock("mangrove_shelf", properties -> new SupportShelfBlock(ofFullCopy(properties, Blocks.MANGROVE_PLANKS)));
+    public static final DeferredBlock<Block> CHERRY_SHELF = BLOCKS.registerBlock("cherry_shelf", properties -> new SupportShelfBlock(ofFullCopy(properties, Blocks.CHERRY_PLANKS)));
+    public static final DeferredBlock<Block> PALE_OAK_SHELF = BLOCKS.registerBlock("pale_oak_shelf", properties -> new SupportShelfBlock(ofFullCopy(properties, Blocks.PALE_OAK_PLANKS)));
+    public static final DeferredBlock<Block> POPLAR_SHELF = BLOCKS.registerBlock("poplar_shelf", properties -> new SupportShelfBlock(ofFullCopy(properties, Blocks.OAK_PLANKS).mapColor(MapColor.COLOR_LIGHT_GRAY)));
+    public static final DeferredBlock<Block> BAMBOO_SHELF = BLOCKS.registerBlock("bamboo_shelf", properties -> new SupportShelfBlock(ofFullCopy(properties, Blocks.BAMBOO_PLANKS)));
+    public static final DeferredBlock<Block> CRIMSON_SHELF = BLOCKS.registerBlock("crimson_shelf", properties -> new SupportShelfBlock(ofFullCopy(properties, Blocks.CRIMSON_PLANKS)));
+    public static final DeferredBlock<Block> WARPED_SHELF = BLOCKS.registerBlock("warped_shelf", properties -> new SupportShelfBlock(ofFullCopy(properties, Blocks.WARPED_PLANKS)));
 
     // Crafting Table Cloths
     public static final DeferredBlock<Block> WHITE_CRAFTING_TABLE_CLOTH = BLOCKS.registerBlock("white_crafting_table_cloth", properties -> new CraftingTableClothBlock(ofFullCopy(properties, Blocks.WHITE_CARPET)));

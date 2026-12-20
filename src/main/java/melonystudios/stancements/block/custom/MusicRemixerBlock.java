@@ -29,6 +29,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -126,7 +127,9 @@ public class MusicRemixerBlock extends BaseEntityBlock {
         if (!state.getValue(OPEN) && this.replaceableByCasing(level, abovePos)) {
             BlockState casingState = pushEntitiesUp(
                     level.getBlockState(abovePos),
-                    this.casing.value().defaultBlockState().setValue(STBlockStateProperties.SUPPORTED, true),
+                    this.casing.value().defaultBlockState()
+                            .setValue(STBlockStateProperties.SUPPORTED, true)
+                            .setValue(BlockStateProperties.WATERLOGGED, level.getFluidState(abovePos).is(Fluids.WATER)),
                     level, abovePos
             );
             level.destroyBlock(abovePos, true);

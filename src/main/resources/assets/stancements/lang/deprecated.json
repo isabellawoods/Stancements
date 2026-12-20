@@ -7,10 +7,13 @@
     "tooltip.stancements.recording_music_disc",
     "tooltip.stancements.music_id_present.command",
     "tooltip.stancements.music_id_present.bug",
+    "tooltip.stancements.inventory_recorder.hold_shift",
 
     "logger.stancements.vinyl_modifier.not_available",
 
     "tag.block.c.mineable.shears",
+    "tag.block.stancements.shelves",
+    "tag.item.stancements.shelves",
     "tag.item.stancements.recordable_discs"
   ],
   "renamed": {

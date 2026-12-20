@@ -4,7 +4,9 @@ import melonystudios.stancements.Stancements;
 import melonystudios.stancements.tag.STItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagEntry;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 import org.jspecify.annotations.NonNull;
@@ -27,8 +29,8 @@ public class STItemTagsProvider extends ItemTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider registries) {
         // Stancements' tags
-        this.tag(STItemTags.SHELVES).add(OAK_SHELF.get(), SPRUCE_SHELF.get(), BIRCH_SHELF.get(), JUNGLE_SHELF.get(), ACACIA_SHELF.get(), DARK_OAK_SHELF.get(), MANGROVE_SHELF.get(), CHERRY_SHELF.get(),
-                PALE_OAK_SHELF.get(), POPLAR_SHELF.get(), BAMBOO_SHELF.get(), CRIMSON_SHELF.get(), WARPED_SHELF.get());
+        this.tag(STItemTags.SUPPORT_SHELVES).add(OAK_SHELF.get(), SPRUCE_SHELF.get(), BIRCH_SHELF.get(), JUNGLE_SHELF.get(), ACACIA_SHELF.get(), DARK_OAK_SHELF.get(), MANGROVE_SHELF.get(), CHERRY_SHELF.get(),
+                PALE_OAK_SHELF.get(), POPLAR_SHELF.get(), BAMBOO_SHELF.get(), CRIMSON_SHELF.get(), WARPED_SHELF.get()).add(TagEntry.optionalTag(Stancements.stancements("shelves")));
         this.tag(STItemTags.CRAFTING_TABLE_CLOTHS).add(WHITE_CRAFTING_TABLE_CLOTH.get(), LIGHT_GRAY_CRAFTING_TABLE_CLOTH.get(), GRAY_CRAFTING_TABLE_CLOTH.get(), BLACK_CRAFTING_TABLE_CLOTH.get(),
                 BROWN_CRAFTING_TABLE_CLOTH.get(), RED_CRAFTING_TABLE_CLOTH.get(), ORANGE_CRAFTING_TABLE_CLOTH.get(), YELLOW_CRAFTING_TABLE_CLOTH.get(), LIME_CRAFTING_TABLE_CLOTH.get(),
                 GREEN_CRAFTING_TABLE_CLOTH.get(), CYAN_CRAFTING_TABLE_CLOTH.get(), LIGHT_BLUE_CRAFTING_TABLE_CLOTH.get(), BLUE_CRAFTING_TABLE_CLOTH.get(), PURPLE_CRAFTING_TABLE_CLOTH.get(),
@@ -42,6 +44,7 @@ public class STItemTagsProvider extends ItemTagsProvider {
         this.tag(STItemTags.DISPLAYS_AS_RECORDING).add(VINYL_DISC.get(), SCULK_INFESTED_VINYL_DISC.get(), SHATTERED_DISC.get(), SCULK_INFESTED_SHATTERED_DISC.get());
         this.tag(STItemTags.CASSETTE_TAPES).add(SHORT_CASSETTE_TAPE.get(), LONG_CASSETTE_TAPE.get());
         this.tag(STItemTags.INSERTED_STORAGE_DISPLAYS).addTag(STItemTags.CASSETTE_TAPES);
+        this.tag(STItemTags.SHOWS_JUKEBOX_SONG_TOOLTIP).add(TagEntry.optionalElement(Identifier.fromNamespaceAndPath("aether_ii", "music_player")));
 
         // Common tags
         this.tag(Tags.Items.MUSIC_DISCS).add(VINYL_DISC.get(), RECORDED_DISC.get(), SCULK_INFESTED_VINYL_DISC.get(), SCULK_INFESTED_RECORDED_DISC.get());

@@ -18,8 +18,8 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
-public class PocketRecorderItem extends Item {
-    public PocketRecorderItem(Properties properties) {
+public class InventoryRecorderItem extends Item {
+    public InventoryRecorderItem(Properties properties) {
         super(properties);
     }
 
@@ -48,13 +48,13 @@ public class PocketRecorderItem extends Item {
             ItemStack other = slot.getItem();
             InventoryRecorder.Mutable mutable = new InventoryRecorder.Mutable(recorder);
             if (other.isEmpty() && mutable.item() != null) {
-                player.playSound(STSounds.INVENTORY_RECORDER_INSERT_STORAGE.get());
+                player.playSound(STSounds.INVENTORY_RECORDER_REMOVE_STORAGE.get());
                 slot.safeInsert(mutable.item().create());
-                mutable.insertTrackStorage(null);
+                mutable.insertTrackStorage(null).withTrack(null);
             } else if (other.has(STDataComponents.TRACK_STORAGE) && recorder.item().isEmpty()) {
                 mutable.insertTrackStorage(ItemStackTemplate.fromNonEmptyStack(other.copyWithCount(1)));
                 other.shrink(1);
-                player.playSound(STSounds.INVENTORY_RECORDER_REMOVE_STORAGE.get());
+                player.playSound(STSounds.INVENTORY_RECORDER_INSERT_STORAGE.get());
             }
 
             stack.set(STDataComponents.INVENTORY_RECORDER, mutable.toImmutable());
@@ -73,13 +73,13 @@ public class PocketRecorderItem extends Item {
             } else {
                 InventoryRecorder.Mutable mutable = new InventoryRecorder.Mutable(recorder);
                 if (other.isEmpty() && mutable.item() != null) {
-                    player.playSound(STSounds.INVENTORY_RECORDER_INSERT_STORAGE.get());
+                    player.playSound(STSounds.INVENTORY_RECORDER_REMOVE_STORAGE.get());
                     access.set(mutable.item().create());
-                    mutable.insertTrackStorage(null);
+                    mutable.insertTrackStorage(null).withTrack(null);
                 } else if (other.has(STDataComponents.TRACK_STORAGE) && recorder.item().isEmpty()) {
                     mutable.insertTrackStorage(ItemStackTemplate.fromNonEmptyStack(other.copyWithCount(1)));
                     other.shrink(1);
-                    player.playSound(STSounds.INVENTORY_RECORDER_REMOVE_STORAGE.get());
+                    player.playSound(STSounds.INVENTORY_RECORDER_INSERT_STORAGE.get());
                 }
 
                 stack.set(STDataComponents.INVENTORY_RECORDER, mutable.toImmutable());
@@ -96,6 +96,6 @@ public class PocketRecorderItem extends Item {
         if (level.isClientSide()) return;
 
         InventoryRecorder recorder = this.inventoryRecorder(stack);
-        if (recorder != null && recorder.active()) InventoryRecorder.tick(level, owner, stack);
+        if (recorder != null) InventoryRecorder.tick(level, owner, stack);
     }
 }

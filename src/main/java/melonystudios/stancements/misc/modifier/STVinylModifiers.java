@@ -13,6 +13,7 @@ import melonystudios.stancements.misc.modifier.type.PlaySoundModifier;
 import melonystudios.stancements.misc.modifier.type.ReplaceRecordableDiscModifier;
 import melonystudios.stancements.misc.recording.Track;
 import melonystudios.stancements.sound.STSounds;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -22,6 +23,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.valueproviders.ConstantFloat;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.JukeboxSong;
 import net.minecraft.world.item.JukeboxSongs;
 import net.minecraft.world.item.enchantment.ConditionalEffect;
 import net.minecraft.world.level.storage.loot.functions.SetRandomDyesFunction;
@@ -40,7 +42,7 @@ public class STVinylModifiers {
     public static final ResourceKey<VinylModifier> MUSIC_DISC_5 = register("music_disc_5");
 
     public static void bootstrap(BootstrapContext<VinylModifier> context) {
-        var jukeboxSongs = context.lookup(Registries.JUKEBOX_SONG);
+        HolderGetter<JukeboxSong> jukeboxSongs = context.lookup(Registries.JUKEBOX_SONG);
 
         // pipeline
         context.register(FINISH_RECORDING, VinylModifier.modifier(List.of())

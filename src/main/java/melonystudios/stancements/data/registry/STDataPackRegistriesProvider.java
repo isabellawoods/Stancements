@@ -1,4 +1,4 @@
-package melonystudios.stancements.data.misc;
+package melonystudios.stancements.data.registry;
 
 import melonystudios.stancements.Stancements;
 import melonystudios.stancements.misc.STJukeboxSongs;
@@ -10,6 +10,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import org.jspecify.annotations.NonNull;
 
@@ -25,7 +26,7 @@ public class STDataPackRegistriesProvider extends DatapackBuiltinEntriesProvider
             .add(STRegistries.ALBUM, STAlbums::bootstrap);
 
     public STDataPackRegistriesProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, BUILDER, Set.of(Stancements.MOD_ID, "minecraft"));
+        super(output, registries, BUILDER, Set.of(Stancements.MOD_ID, Identifier.DEFAULT_NAMESPACE));
     }
 
     @Override

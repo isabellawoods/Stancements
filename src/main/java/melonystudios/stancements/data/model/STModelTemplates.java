@@ -7,7 +7,7 @@ import net.minecraft.client.data.models.model.TextureSlot;
 import java.util.Optional;
 
 public class STModelTemplates {
-    public static final ModelTemplate SHELF = new ModelTemplate(
+    public static final ModelTemplate SUPPORT_SHELF = new ModelTemplate(
             Optional.of(Stancements.stancements("block/template_shelf")),
             Optional.empty(),
             STTextureSlots.SHELF, STTextureSlots.SHELF_SUPPORT

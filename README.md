@@ -21,7 +21,7 @@ Many features from this mod were, are and will be taken from my other mods, sinc
 
 ### Music recorder
 <div align="center">
-  <img src="assets/readme_music_recorder.png" width="250"/>
+  <img src="assets/readme_music_recorder.png" alt="A music recorder block recording a disc from an adjacent jukebox. Note particles are being emitted from both blocks." width="250"/>
 </div>
 
 A block that allows you to record music playing for you with **Vinyl Discs** (with limited mod support).
@@ -30,7 +30,7 @@ You can also create copies of existing music discs by placing the recorder besid
 
 ### Crop pots
 <div align="center">
-  <img src="assets/readme_crop_pots.png" width="250"/>
+  <img src="assets/readme_crop_pots.png" alt="Two crop pots on top of decorated pots. One has Nether wart and the other has beetroots." width="250"/>
 </div>
 
 A small terracotta pot that can grow most vanilla crops. Crops are harvested by right-clicking, but **hopping crop pots** will do this automatically when grown.
@@ -39,7 +39,7 @@ If placed on top of a chest (or any other container), the drops will instead be 
 
 ### Tagging rails and tags
 <div align="center">
-  <img src="assets/readme_tagging_rails.png" width="250"/>
+  <img src="assets/readme_tagging_rails.png" alt="A purple tagging rail in the middle of a minecart track. Near it is a purple tag item." width="250"/>
 </div>
 
 **Tagging rails** are a detector rail variant that only triggers when a minecart has a tag of the same color as it, or if the minecart has no tags. **Tags** can be placed on minecarts by right-clicking or by dispenser, and are removed using shears.

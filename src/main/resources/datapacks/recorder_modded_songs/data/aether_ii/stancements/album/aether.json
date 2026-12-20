@@ -1,0 +1,46 @@
+{
+  "cover_art": "aether_ii:gui/album_cover_art/aether",
+  "description": {
+    "color": "#A0A0A0",
+    "translate": "album.aether_ii.aether.description"
+  },
+  "link_tree": {
+    "link_tree.bandcamp": "https://mistajub.bandcamp.com/album/aether",
+    "link_tree.youtube": "https://youtu.be/mPT9XZECW5E",
+    "link_tree.youtube_music": "https://music.youtube.com/watch?v=mPT9XZECW5E",
+
+    "link_tree.bandcamp.renren": "https://mistajub.bandcamp.com",
+    "link_tree.soundcloud.renren": "https://soundcloud.com/mistajub"
+  },
+  "name": {
+    "italic": true,
+    "translate": "album.aether_ii.aether.title"
+  },
+  "songwriters": [
+    "RENREN"
+  ],
+  "tags": [
+    "electronic"
+  ],
+  "track_listing": [
+    {
+      "id": "aether_ii:chinchilla",
+      "resolved": true
+    },
+    {
+      "id": "aether_ii:high",
+      "resolved": true
+    },
+    [
+      {
+        "id": "aether_ii:boss/sun_spirit_fight",
+        "resolved": true
+      },
+      "aether_ii:music/boss/sun_spirit_fight"
+    ],
+    {
+      "id": "renren:aether/wings_remix",
+      "resolved": true
+    }
+  ]
+}

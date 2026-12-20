@@ -3,7 +3,7 @@ package melonystudios.stancements.block.custom;
 import com.mojang.serialization.MapCodec;
 import melonystudios.stancements.Stancements;
 import melonystudios.stancements.block.STBlockStateProperties;
-import melonystudios.stancements.blockentity.BlockBasedMusicPlayer;
+import melonystudios.stancements.blockentity.BlockBasedMusicSource;
 import melonystudios.stancements.blockentity.STBlockEntities;
 import melonystudios.stancements.blockentity.custom.MusicRecorderBlockEntity;
 import melonystudios.stancements.client.network.RequestRecordingAttempt;
@@ -19,7 +19,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -51,6 +50,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
+import java.util.Optional;
+
 public class MusicRecorderBlock extends BaseEntityBlock {
     public static final MapCodec<MusicRecorderBlock> CODEC = simpleCodec(MusicRecorderBlock::new);
     public static final BooleanProperty RECORDING = STBlockStateProperties.RECORDING;
@@ -77,7 +78,7 @@ public class MusicRecorderBlock extends BaseEntityBlock {
         if (data == null) return;
         CompoundTag tag = data.copyTagWithoutId();
 
-        if (tag.contains("ticks_until_finished_recording") && tag.getIntOr("ticks_until_finished_recording", BlockBasedMusicPlayer.DEFAULT_TICKS_UNTIL_FINISHED) >= 0) {
+        if (tag.contains("ticks_until_finished_recording") && tag.getIntOr("ticks_until_finished_recording", BlockBasedMusicSource.DEFAULT_TICKS_UNTIL_FINISHED) >= 0) {
             level.setBlock(pos, state.setValue(RECORDING, true), 3);
         }
     }
@@ -102,7 +103,7 @@ public class MusicRecorderBlock extends BaseEntityBlock {
 
             if (player instanceof ServerPlayer serverPlayer) {
                 // tell the client to start the recording process, as it requires the current song in MusicManager ~isa 17-03-26
-                PacketDistributor.sendToPlayer(serverPlayer, new RequestRecordingAttempt(pos, splitStack));
+                PacketDistributor.sendToPlayer(serverPlayer, new RequestRecordingAttempt(Optional.of(pos), splitStack));
             }
 
             // known issue: taking discs out of the recorder still triggers the hand action (place blocks, use items, etc.) ~isa 18-05-26
@@ -137,25 +138,25 @@ public class MusicRecorderBlock extends BaseEntityBlock {
             BlockPos adjacentPos = pos.relative(direction);
             BlockEntity adjacentEntity = level.getBlockEntity(adjacentPos);
 
-            if (adjacentEntity instanceof BlockBasedMusicPlayer musicPlayer) {
-                var jukeboxSongs = level.registryAccess().lookupOrThrow(Registries.JUKEBOX_SONG);
-                if (musicPlayer.song() == null) continue;
-                var song = jukeboxSongs.wrapAsHolder(musicPlayer.song());
+            if (adjacentEntity instanceof BlockBasedMusicSource source) {
+                Track track = source.track();
+                if (track == null) continue;
 
                 // block recording if the disc is a copy
-                if (MusicData.isCopied(musicPlayer.musicDisc())) {
+                if (MusicData.isCopied(source.musicDisc())) {
                     errorMessage = CANNOT_COPY_TEXT;
                     continue;
                 }
 
                 // block recording if the jukebox song disallows copies (in #copying_prohibited tag)
-                if (song.is(STJukeboxSongTags.COPYING_PROHIBITED)) {
+                var song = track.unwrap(level.registryAccess());
+                if (song.isPresent() && song.get().is(STJukeboxSongTags.COPYING_PROHIBITED)) {
                     errorMessage = COPYING_PROHIBITED_TEXT;
                     continue;
                 }
 
                 // finally record the disc
-                recorder.startRecording(Track.forJukeboxSong(song), true, musicPlayer.recordingDuration(), player);
+                recorder.startRecording(track, true, source.recordingDuration(), player);
                 level.setBlock(pos, state.setValue(RECORDING, true), 3);
                 level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, state));
                 return;
@@ -191,7 +192,7 @@ public class MusicRecorderBlock extends BaseEntityBlock {
         if (player != null) player.sendOverlayMessage(component);
     }
 
-    public static Component getRecordingMessage(String songName) {
+    public static MutableComponent getRecordingMessage(String songName) {
         String[] authorAndName = songName.split(Component.translatable("tooltip.stancements.author_song_separator_regex").getString());
 
         if (authorAndName.length >= 2) {
@@ -201,7 +202,7 @@ public class MusicRecorderBlock extends BaseEntityBlock {
         }
     }
 
-    private static MutableComponent prettyPrintAuthorNames(String authorsSingle) {
+    public static MutableComponent prettyPrintAuthorNames(String authorsSingle) {
         String[] authors = authorsSingle.split(Component.translatable("tooltip.stancements.authors_separator_regex").getString());
         MutableComponent component = Component.empty();
 
@@ -223,7 +224,7 @@ public class MusicRecorderBlock extends BaseEntityBlock {
         var song = jukeboxSongs.getValue(sanitized);
         if (song != null) return song.description().copy();
 
-        String namespacePrefix = sanitized.getNamespace().equals("minecraft") ? "" : sanitized.getNamespace() + ".";
+        String namespacePrefix = sanitized.getNamespace().equals(Identifier.DEFAULT_NAMESPACE) ? "" : sanitized.getNamespace() + ".";
 
         return Component.translatable(namespacePrefix + "music." + sanitized.getPath().replace("/", "."));
     }

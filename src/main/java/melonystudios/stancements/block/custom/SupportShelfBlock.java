@@ -11,6 +11,7 @@ import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -26,8 +27,8 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.stream.Stream;
 
-public class STShelfBlock extends Block {
-    public static final MapCodec<STShelfBlock> CODEC = simpleCodec(STShelfBlock::new);
+public class SupportShelfBlock extends Block implements SimpleWaterloggedBlock {
+    public static final MapCodec<SupportShelfBlock> CODEC = simpleCodec(SupportShelfBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final VoxelShape NORTH_SHAPE = Stream.of(Shapes.box(0, 0.8125, 0, 1, 1, 1),
@@ -44,11 +45,11 @@ public class STShelfBlock extends Block {
             Shapes.box(0, 0.5625, 0.75, 0.3125, 0.8125, 0.875)).reduce((shape, shape1) -> Shapes.join(shape, shape1, BooleanOp.OR)).get();
 
     @Override
-    protected MapCodec<? extends STShelfBlock> codec() {
+    protected MapCodec<? extends SupportShelfBlock> codec() {
         return CODEC;
     }
 
-    public STShelfBlock(Properties properties) {
+    public SupportShelfBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
     }
@@ -65,7 +66,7 @@ public class STShelfBlock extends Block {
     @Override
     @Nullable
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection()).setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
+        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection()).setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).is(Fluids.WATER));
     }
 
     @Override

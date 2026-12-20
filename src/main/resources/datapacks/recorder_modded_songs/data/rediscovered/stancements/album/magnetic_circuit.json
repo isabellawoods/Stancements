@@ -1,0 +1,29 @@
+{
+  "cover_art": "rediscovered:gui/album_cover_art/magnetic_circuit",
+  "description": {
+    "color": "#A0A0A0",
+    "translate": "album.rediscovered.magnetic_circuit.description"
+  },
+  "link_tree": {
+    "link_tree.bandcamp": "https://soundcloud.com/markusalexei/magnetic-circuit",
+    "link_tree.minecraft_wiki": "https://minecraft.wiki/images/Calm4.ogg",
+
+    "link_tree.soundcloud.markus_persson": "https://soundcloud.com/markusalexei"
+  },
+  "name": {
+    "italic": true,
+    "translate": "album.rediscovered.magnetic_circuit.title"
+  },
+  "songwriters": [
+    "Markus 'Notch' Persson"
+  ],
+  "tags": [
+    "electronic"
+  ],
+  "track_listing": [
+    {
+      "id": "rediscovered:magnetic_circuit",
+      "resolved": true
+    }
+  ]
+}

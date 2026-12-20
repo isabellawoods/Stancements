@@ -55,7 +55,7 @@ public class StyleRecordableDiscFunction extends LootItemConditionalFunction imp
     protected ItemStack run(ItemStack stack, LootContext context) {
         ItemStack copyStack = stack.copy();
         Identifier stylesID;
-        if (this.context != null) {
+        if (this.context != null && this.context.track() != null) {
             stylesID = this.context.track().jukeboxSongID();
         } else if (context.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MusicRecorderBlockEntity recorder && recorder.track() != null) {
             // fix vanilla disc copies pointing to stancements' namespace, fixed in 5.0.0-beta.1 ~isa 21-08-26

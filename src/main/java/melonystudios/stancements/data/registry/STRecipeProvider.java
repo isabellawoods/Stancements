@@ -1,4 +1,4 @@
-package melonystudios.stancements.data.misc;
+package melonystudios.stancements.data.registry;
 
 import melonystudios.stancements.Stancements;
 import melonystudios.stancements.item.STItems;

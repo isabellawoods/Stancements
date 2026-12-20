@@ -1,7 +1,7 @@
 package melonystudios.stancements.compat.jade;
 
 import melonystudios.stancements.Stancements;
-import melonystudios.stancements.blockentity.BlockBasedMusicPlayer;
+import melonystudios.stancements.blockentity.BlockBasedMusicSource;
 import melonystudios.stancements.blockentity.custom.MusicRecorderBlockEntity;
 import melonystudios.stancements.misc.recording.Track;
 import melonystudios.stancements.tag.STItemTags;
@@ -61,7 +61,7 @@ public class MusicRecorderProvider implements StreamServerDataProvider<BlockAcce
 
             if (data.get().hasRecorded()) {
                 tooltip.add(Component.translatable("tooltip.stancements.finished_recording").withColor(Stancements.ACCENT_COLOR));
-            } else if (data.get().ticksUntilFinishedRecording() <= BlockBasedMusicPlayer.DEFAULT_TICKS_UNTIL_FINISHED) {
+            } else if (data.get().ticksUntilFinishedRecording() <= BlockBasedMusicSource.DEFAULT_TICKS_UNTIL_FINISHED) {
                 tooltip.add(Component.translatable("tooltip.stancements.no_music_playing"));
             } else {
                 if (data.get().track().isEmpty()) return;

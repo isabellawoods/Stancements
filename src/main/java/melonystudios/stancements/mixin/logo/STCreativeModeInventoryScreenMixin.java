@@ -25,18 +25,17 @@ public class STCreativeModeInventoryScreenMixin extends Screen {
     }
 
     @Inject(method = "extractLabels", at = @At("HEAD"), cancellable = true)
-    protected void extractTiledStancementsLogo(GuiGraphicsExtractor graphics, int mouseX, int mouseY, CallbackInfo callback) {
+    protected void stancements$extractTileableStancementsLogo(GuiGraphicsExtractor graphics, int mouseX, int mouseY, CallbackInfo callback) {
         if (selectedTab == STCreativeTabs.MAIN.get() && selectedTab.showTitle()) {
             callback.cancel();
 
-            Component title = Component.translatable("tab.stancements.main.menu");
+            Component title = Component.translatable("tab.stancements.main.menu").withStyle(style -> style.withShadowColor(ARGB.opaque(Stancements.ACCENT_COLOR_BACKDROP)));
             int width = this.font.width(title);
             // logo background
             graphics.blitSprite(RenderPipelines.GUI_TEXTURED, Stancements.stancements("container/creative_inventory/logo_background"), 7, 5, width + 4, this.font.lineHeight + 2);
 
             // logo text
-            graphics.text(this.font, title, 10, 7, ARGB.opaque(Stancements.ACCENT_COLOR_BACKDROP), false);
-            graphics.text(this.font, title, 9, 6, ARGB.opaque(0xFFFFFF), false);
+            graphics.text(this.font, title, 9, 6, ARGB.opaque(0xFFFFFF));
         }
     }
 }

@@ -1,0 +1,127 @@
+{
+  "cover_art": "enderscape:gui/album_cover_art/enderscape",
+  "description": {
+    "color": "#A0A0A0",
+    "translate": "album.enderscape.enderscape.description"
+  },
+  "link_tree": {
+    "link_tree.bandcamp": "https://lunarbunten.bandcamp.com/album/enderscape-2",
+    "link_tree.soundcloud": "https://soundcloud.com/lunarbunten/sets/enderscape",
+    "link_tree.youtube": "https://youtube.com/playlist?list=PL8FoJcakzSXpqahJ6-MHelV7bpflmoaM4",
+    "link_tree.youtube_music": "https://music.youtube.com/playlist?list=PL8FoJcakzSXpqahJ6-MHelV7bpflmoaM4",
+
+    "link_tree.bandcamp.lunarbunten": "https://lunarbunten.bandcamp.com",
+    "link_tree.soundcloud.lunarbunten": "https://soundcloud.com/lunarbunten"
+  },
+  "name": {
+    "italic": true,
+    "translate": "album.enderscape.enderscape.title"
+  },
+  "songwriters": [
+    "lunarbunten",
+    "vye"
+  ],
+  "tags": [
+    "ambient",
+    "electronic",
+    "instrumental"
+  ],
+  "track_listing": [
+    [
+      {
+        "id": "enderscape:structure/stronghold/prelude",
+        "resolved": true
+      },
+      "enderscape:music/structure/stronghold/prelude"
+    ],
+    [
+      {
+        "id": "enderscape:biome/default_end/desolation",
+        "resolved": true
+      },
+      "enderscape:music/biome/default_end/desolation"
+    ],
+    [
+      {
+        "id": "enderscape:biome/magnia_fields/flutters",
+        "resolved": true
+      },
+      "enderscape:music/biome/magnia_fields/flutters"
+    ],
+    [
+      {
+        "id": "enderscape:biome/corrupt_barrens/mutagen",
+        "resolved": true
+      },
+      "enderscape:music/biome/corrupt_barrens/mutagen"
+    ],
+    [
+      {
+        "id": "enderscape:biome/corrupt_barrens/nebula",
+        "resolved": true
+      },
+      "enderscape:music/biome/corrupt_barrens/nebula"
+    ],
+    {
+      "id": "enderscape:decay",
+      "resolved": true
+    },
+    [
+      {
+        "id": "enderscape:structure/end_city/grandeur",
+        "resolved": true
+      },
+      "enderscape:music/structure/end_city/grandeur"
+    ],
+    [
+      {
+        "id": "enderscape:structure/end_city/mystique",
+        "resolved": true
+      },
+      "enderscape:music/structure/end_city/mystique"
+    ],
+    {
+      "id": "enderscape:glare",
+      "resolved": true
+    },
+    [
+      {
+        "id": "enderscape:biome/veiled_woodlands/respite",
+        "resolved": true
+      },
+      "enderscape:music/biome/veiled_woodlands/respite"
+    ],
+    [
+      {
+        "id": "enderscape:biome/veiled_woodlands/lullaby",
+        "resolved": true
+      },
+      "enderscape:music/biome/veiled_woodlands/lullaby"
+    ],
+    [
+      {
+        "id": "enderscape:biome/celestial_grove/elysium",
+        "resolved": true
+      },
+      "enderscape:music/biome/celestial_grove/elysium"
+    ],
+    [
+      {
+        "id": "enderscape:biome/celestial_grove/otherworld",
+        "resolved": true
+      },
+      "enderscape:music/biome/celestial_grove/otherworld"
+    ],
+    [
+      {
+        "id": "enderscape:biome/celestial_grove/finality",
+        "resolved": true
+      },
+      "enderscape:music/biome/celestial_grove/finality"
+    ],
+    {
+      "id": "enderscape:bliss",
+      "resolved": true
+    }
+  ]
+}

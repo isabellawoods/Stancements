@@ -24,6 +24,7 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
@@ -60,19 +61,19 @@ public class STModelProvider extends ModelProvider {
 
         // Decorative
         // Shelves
-        this.createShelf(blockModels, STBlocks.OAK_SHELF.get());
-        this.createShelf(blockModels, STBlocks.SPRUCE_SHELF.get());
-        this.createShelf(blockModels, STBlocks.BIRCH_SHELF.get());
-        this.createShelf(blockModels, STBlocks.JUNGLE_SHELF.get());
-        this.createShelf(blockModels, STBlocks.ACACIA_SHELF.get());
-        this.createShelf(blockModels, STBlocks.DARK_OAK_SHELF.get());
-        this.createShelf(blockModels, STBlocks.MANGROVE_SHELF.get());
-        this.createShelf(blockModels, STBlocks.CHERRY_SHELF.get());
-        this.createShelf(blockModels, STBlocks.PALE_OAK_SHELF.get());
-        this.createShelf(blockModels, STBlocks.POPLAR_SHELF.get());
-        this.createShelf(blockModels, STBlocks.BAMBOO_SHELF.get());
-        this.createShelf(blockModels, STBlocks.CRIMSON_SHELF.get());
-        this.createShelf(blockModels, STBlocks.WARPED_SHELF.get());
+        this.createSupportShelf(blockModels, STBlocks.OAK_SHELF.get());
+        this.createSupportShelf(blockModels, STBlocks.SPRUCE_SHELF.get());
+        this.createSupportShelf(blockModels, STBlocks.BIRCH_SHELF.get());
+        this.createSupportShelf(blockModels, STBlocks.JUNGLE_SHELF.get());
+        this.createSupportShelf(blockModels, STBlocks.ACACIA_SHELF.get());
+        this.createSupportShelf(blockModels, STBlocks.DARK_OAK_SHELF.get());
+        this.createSupportShelf(blockModels, STBlocks.MANGROVE_SHELF.get());
+        this.createSupportShelf(blockModels, STBlocks.CHERRY_SHELF.get());
+        this.createSupportShelf(blockModels, STBlocks.PALE_OAK_SHELF.get());
+        this.createSupportShelf(blockModels, STBlocks.POPLAR_SHELF.get());
+        this.createSupportShelf(blockModels, STBlocks.BAMBOO_SHELF.get());
+        this.createSupportShelf(blockModels, STBlocks.CRIMSON_SHELF.get());
+        this.createSupportShelf(blockModels, STBlocks.WARPED_SHELF.get());
 
         // Crafting table cloths
         this.createCraftingTableCloth(blockModels, STBlocks.WHITE_CRAFTING_TABLE_CLOTH.get());
@@ -199,11 +200,11 @@ public class STModelProvider extends ModelProvider {
         this.generateDyedWaterBucket(itemModels, STItems.DYED_WATER_BUCKET.get(), ModelTemplates.TWO_LAYERED_ITEM);
     }
 
-    /// Makes the block states and models for a {@linkplain melonystudios.stancements.block.custom.STShelfBlock *Stancements* shelf block}.
+    /// Makes the block states and models for a {@linkplain melonystudios.stancements.block.custom.SupportShelfBlock support shelf block}.
     /// @param blockModels The block model generator that creates all the files.
-    /// @param shelf The shelf block.
-    public void createShelf(BlockModelGenerators blockModels, Block shelf) {
-        Identifier id = STModelTemplates.SHELF.create(shelf, new TextureMapping()
+    /// @param shelf The support shelf block.
+    public void createSupportShelf(BlockModelGenerators blockModels, Block shelf) {
+        Identifier id = STModelTemplates.SUPPORT_SHELF.create(shelf, new TextureMapping()
                         .put(STTextureSlots.SHELF, TextureMapping.getBlockTexture(shelf))
                         .put(STTextureSlots.SHELF_SUPPORT, TextureMapping.getBlockTexture(shelf, "_support")),
                 blockModels.modelOutput
@@ -342,7 +343,7 @@ public class STModelProvider extends ModelProvider {
     public void generateOverlaidFlatItem(ItemModelGenerators itemModels, Item item, Identifier baseTexture, Identifier overlayTexture, int lightLevel) {
         Identifier id = ModelLocationUtils.getModelLocation(item);
         ExtendedModelTemplateBuilder.of(ModelTemplates.TWO_LAYERED_ITEM)
-                .itemLayerFaceData("layer1", new ExtraFaceData(0xFFFFFFFF, lightLevel, true))
+                .itemLayerFaceData("layer1", new ExtraFaceData(ARGB.opaque(0xFFFFFF), lightLevel, true))
                 .build()
                 .create(id, TextureMapping.layered(new Material(baseTexture), new Material(overlayTexture)), itemModels.modelOutput);
         itemModels.itemModelOutput.accept(item, ItemModelUtils.plainModel(id));
@@ -387,7 +388,7 @@ public class STModelProvider extends ModelProvider {
         // generate all item models for each label (+ the fallback model)
         Identifier baseID = ModelLocationUtils.getModelLocation(item);
         ExtendedModelTemplateBuilder.of(ModelTemplates.THREE_LAYERED_ITEM)
-                .itemLayerFaceData("layer1", new ExtraFaceData(0xFFFFFFFF, lightLevel, true))
+                .itemLayerFaceData("layer1", new ExtraFaceData(ARGB.opaque(0xFFFFFF), lightLevel, true))
                 .build()
                 .create(baseID, TextureMapping.layered(
                         new Material(baseTexture),
@@ -399,7 +400,7 @@ public class STModelProvider extends ModelProvider {
             Identifier layerID = ModelLocationUtils.getModelLocation(item, "_label_" + i);
             Identifier baseLayerID = ModelLocationUtils.getModelLocation(STItems.RECORDED_DISC.get(), "_label_" + i);
             ExtendedModelTemplateBuilder.of(ModelTemplates.THREE_LAYERED_ITEM)
-                    .itemLayerFaceData("layer1", new ExtraFaceData(0xFFFFFFFF, lightLevel, true))
+                    .itemLayerFaceData("layer1", new ExtraFaceData(ARGB.opaque(0xFFFFFF), lightLevel, true))
                     .build()
                     .create(layerID, TextureMapping.layered(new Material(baseTexture), new Material(overlayTexture), new Material(baseLayerID)), itemModels.modelOutput);
         }
@@ -445,7 +446,7 @@ public class STModelProvider extends ModelProvider {
 
         for (InventoryRecorder.State recorderState : InventoryRecorder.State.VALUES) {
             ExtendedModelTemplateBuilder.of(ModelTemplates.FLAT_ITEM)
-                    .itemLayerFaceData("layer0", new ExtraFaceData(0xFFFFFFFF, lightLevel, true))
+                    .itemLayerFaceData("layer0", new ExtraFaceData(ARGB.opaque(0xFFFFFF), lightLevel, true))
                     .build()
                     .create(baseID.withPath(path -> path + "_" + recorderState), TextureMapping.layer0(
                             new Material(ModelLocationUtils.getModelLocation(item, "/" + recorderState))

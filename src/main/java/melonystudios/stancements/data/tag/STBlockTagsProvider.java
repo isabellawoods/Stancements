@@ -28,8 +28,8 @@ public class STBlockTagsProvider extends BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider registries) {
         // Stancements' tags
-        this.tag(STBlockTags.SHELVES).add(OAK_SHELF.get(), SPRUCE_SHELF.get(), BIRCH_SHELF.get(), JUNGLE_SHELF.get(), ACACIA_SHELF.get(), DARK_OAK_SHELF.get(), MANGROVE_SHELF.get(), CHERRY_SHELF.get(),
-                PALE_OAK_SHELF.get(), POPLAR_SHELF.get(), BAMBOO_SHELF.get(), CRIMSON_SHELF.get(), WARPED_SHELF.get());
+        this.tag(STBlockTags.SUPPORT_SHELVES).add(OAK_SHELF.get(), SPRUCE_SHELF.get(), BIRCH_SHELF.get(), JUNGLE_SHELF.get(), ACACIA_SHELF.get(), DARK_OAK_SHELF.get(), MANGROVE_SHELF.get(), CHERRY_SHELF.get(),
+                PALE_OAK_SHELF.get(), POPLAR_SHELF.get(), BAMBOO_SHELF.get(), CRIMSON_SHELF.get(), WARPED_SHELF.get()).addOptionalTag(BlockTags.create(Stancements.stancements("shelves")));
         this.tag(STBlockTags.CRAFTING_TABLE_CLOTHS).add(WHITE_CRAFTING_TABLE_CLOTH.get(), LIGHT_GRAY_CRAFTING_TABLE_CLOTH.get(), GRAY_CRAFTING_TABLE_CLOTH.get(), BLACK_CRAFTING_TABLE_CLOTH.get(),
                 BROWN_CRAFTING_TABLE_CLOTH.get(), RED_CRAFTING_TABLE_CLOTH.get(), ORANGE_CRAFTING_TABLE_CLOTH.get(), YELLOW_CRAFTING_TABLE_CLOTH.get(), LIME_CRAFTING_TABLE_CLOTH.get(),
                 GREEN_CRAFTING_TABLE_CLOTH.get(), CYAN_CRAFTING_TABLE_CLOTH.get(), LIGHT_BLUE_CRAFTING_TABLE_CLOTH.get(), BLUE_CRAFTING_TABLE_CLOTH.get(), PURPLE_CRAFTING_TABLE_CLOTH.get(),
@@ -65,7 +65,7 @@ public class STBlockTagsProvider extends BlockTagsProvider {
 
         // Minecraft tags
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(STBlockTags.CROP_POTS).add(MUSIC_REMIXER.get(), TINTED_MUSIC_REMIXER.get());
-        this.tag(BlockTags.MINEABLE_WITH_AXE).addTag(STBlockTags.SHELVES).add(MUSIC_RECORDER.get(), MUSIC_REMIXER.get(), TINTED_MUSIC_REMIXER.get());
+        this.tag(BlockTags.MINEABLE_WITH_AXE).addTag(STBlockTags.SUPPORT_SHELVES).add(MUSIC_RECORDER.get(), MUSIC_REMIXER.get(), TINTED_MUSIC_REMIXER.get());
         this.tag(BlockTags.COMBINATION_STEP_SOUND_BLOCKS).addTag(STBlockTags.CRAFTING_TABLE_CLOTHS);
         this.tag(BlockTags.DAMPENS_VIBRATIONS).addTag(STBlockTags.CRAFTING_TABLE_CLOTHS);
         this.tag(BlockTags.CAULDRONS).add(DYED_WATER_CAULDRON.get(), MILK_CAULDRON.get());

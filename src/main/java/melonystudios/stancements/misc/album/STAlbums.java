@@ -15,6 +15,8 @@ public class STAlbums {
     public static final ResourceKey<Album> THE_WILD_UPDATE = minecraft("the_wild_update");
     public static final ResourceKey<Album> TRAILS_AND_TALES = minecraft("trails_and_tales");
     public static final ResourceKey<Album> TRICKY_TRIALS = minecraft("tricky_trials");
+    public static final ResourceKey<Album> CHASE_THE_SKIES = minecraft("chase_the_skies");
+    public static final ResourceKey<Album> LAVA_CHICKEN = minecraft("lava_chicken");
 
     public static void bootstrap(BootstrapContext<Album> context) {
         context.register(VOLUME_ALPHA, Album.album()
@@ -181,6 +183,55 @@ public class STAlbums {
                 .resolvedListing(Identifier.withDefaultNamespace("creator"))
                 .resolvedListing(Identifier.withDefaultNamespace("creator_music_box"))
                 .resolvedListing(Identifier.withDefaultNamespace("precipice"))
+                .build()
+        );
+
+        context.register(CHASE_THE_SKIES, Album.album()
+                .name(Component.translatable("album.minecraft.chase_the_skies.title").withStyle(style -> style.withItalic(false)))
+                .description(Component.translatable("album.minecraft.chase_the_skies.description").withColor(0xA0A0A0))
+                .coverArt(Identifier.withDefaultNamespace("gui/album_cover_art/chase_the_skies"))
+                .addAuthors("Amos Roddy")
+                .addLink(LinkTreeSources.AMAZON_MUSIC, "https://music.amazon.com/albums/B0F7WPQPM5")
+                .addLink(LinkTreeSources.APPLE_MUSIC, "https://music.apple.com/album/minecraft-game-drop-2-2025-original-game-soundtrack-ep/1813039480")
+                .addLink(LinkTreeSources.DEEZER, "https://deezer.com/album/753548661")
+                .addLink(LinkTreeSources.SPOTIFY, "https://open.spotify.com/album/432UYeCDyZIKh9TyBThLxP")
+                .addLink(LinkTreeSources.QOBUZ, "https://qobuz.com/album/minecraft-chase-the-skies-original-game-soundtrack-minecraft-amos-roddy/x83deanoqi9rb")
+                .addLink(LinkTreeSources.TIDAL, "https://tidal.com/browse/album/434579235")
+                .addLink(LinkTreeSources.YOUTUBE, "https://youtube.com/playlist?list=OLAK5uy_myzEq2umLPJyouXzi08Qkubzm3RzgzjXs")
+                .addLink(LinkTreeSources.YOUTUBE_MUSIC, "https://music.youtube.com/playlist?list=OLAK5uy_kR2H4B_iQtqvichjNPwUG0aqjXMoNH7_A")
+
+                .addLink(LinkTreeSources.BANDCAMP, "amos_roddy", "https://amosroddy.bandcamp.com")
+                .tagAs("ambient", "electronic")
+                // Tracklist
+                .resolvedListingMusicPrefix(Identifier.withDefaultNamespace("game/lilypad"))
+                .resolvedListingMusicPrefix(Identifier.withDefaultNamespace("game/below_and_above"))
+                .resolvedListingMusicPrefix(Identifier.withDefaultNamespace("game/os_piano"))
+                .resolvedListingMusicPrefix(Identifier.withDefaultNamespace("game/broken_clocks"))
+                .resolvedListingMusicPrefix(Identifier.withDefaultNamespace("game/fireflies"))
+                .resolvedListing(Identifier.withDefaultNamespace("tears"))
+                .build()
+        );
+
+        context.register(LAVA_CHICKEN, Album.album()
+                .name(Component.translatable("album.minecraft.lava_chicken.title").withStyle(style -> style.withItalic(false)))
+                .description(Component.translatable("album.minecraft.lava_chicken.description").withColor(0xA0A0A0))
+                .coverArt(Identifier.withDefaultNamespace("gui/album_cover_art/lava_chicken"))
+                .addAuthors("Hyper Potions", "Jack Black")
+                .addLink(LinkTreeSources.AMAZON_MUSIC, "https://music.amazon.com/albums/B0FDVKVQ3F")
+                .addLink(LinkTreeSources.APPLE_MUSIC, "https://music.apple.com/album/minecraft-lava-chicken-original-game-soundtrack-single/1821863304")
+                .addLink(LinkTreeSources.DEEZER, "https://deezer.com/album/775712871")
+                .addLink(LinkTreeSources.SPOTIFY, "https://open.spotify.com/album/41A9LlTh3wWwS4JjolfaBZ")
+                .addLink(LinkTreeSources.QOBUZ, "https://qobuz.com/album/minecraft-lava-chicken-original-game-soundtrack-minecraft-hyper-potions/ihylgvvrfjscb")
+                .addLink(LinkTreeSources.TIDAL, "https://tidal.com/browse/album/443330149")
+                .addLink(LinkTreeSources.YOUTUBE, "https://youtube.com/playlist?list=OLAK5uy_lYyLDhGAFDTo8Cz_svAk2y5UOyNIl-qfk")
+                .addLink(LinkTreeSources.YOUTUBE_MUSIC, "https://music.youtube.com/playlist?list=OLAK5uy_llaTBUB2GftTbFmeUAeeDUQPV6xo4U-7c")
+
+                .addLink(LinkTreeSources.BANDCAMP, "hyper_potions", "https://hyperpotions.bandcamp.com")
+                .addLink(LinkTreeSources.SOUNDCLOUD, "hyper_potions", "https://soundcloud.com/hyperpotions")
+                .addLink(LinkTreeSources.OWN_WEBSITE, "hyper_potions", "https://hyperpotions.com/")
+                .tagAs("electronic", "chiptune")
+                // Tracklist
+                .resolvedListing(Identifier.withDefaultNamespace("lava_chicken"))
                 .build()
         );
     }

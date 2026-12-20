@@ -3,7 +3,7 @@
     "#stancements:crafting_table_cloths": {
       "burn_time": 67
     },
-    "#stancements:shelves": {
+    "#stancements:support_shelves": {
       "burn_time": 300
     },
     "stancements:music_recorder": {

@@ -1,4 +1,4 @@
-package melonystudios.stancements.data.misc;
+package melonystudios.stancements.data.registry;
 
 import melonystudios.stancements.Stancements;
 import melonystudios.stancements.block.STBlocks;
@@ -85,79 +85,77 @@ public class Stadvancements implements AdvancementSubProvider { // stancements a
                 )
                 .rewards(AdvancementRewards.Builder.experience(500))
                 // Volume Alpha
-                .addCriterion("recorded/minecraft", recordVanilla("game/minecraft"))
-                .addCriterion("recorded/clark", recordVanilla("game/clark"))
-                .addCriterion("recorded/sweden", recordVanilla("game/sweden"))
-                .addCriterion("recorded/subwoofer_lullaby", recordVanilla("game/subwoofer_lullaby"))
-                .addCriterion("recorded/living_mice", recordVanilla("game/living_mice"))
-                .addCriterion("recorded/haggstrom", recordVanilla("game/haggstrom"))
-                .addCriterion("recorded/danny", recordVanilla("game/danny"))
-                .addCriterion("recorded/key", recordVanilla("game/key"))
-                .addCriterion("recorded/oxygene", recordVanilla("game/oxygene"))
-                .addCriterion("recorded/dry_hands", recordVanilla("game/dry_hands"))
-                .addCriterion("recorded/wet_hands", recordVanilla("game/wet_hands"))
-                .addCriterion("recorded/mice_on_venus", recordVanilla("game/mice_on_venus"))
+                .addCriterion("recorded/minecraft", recordVanilla("music/game/minecraft"))
+                .addCriterion("recorded/clark", recordVanilla("music/game/clark"))
+                .addCriterion("recorded/sweden", recordVanilla("music/game/sweden"))
+                .addCriterion("recorded/subwoofer_lullaby", recordVanilla("music/game/subwoofer_lullaby"))
+                .addCriterion("recorded/living_mice", recordVanilla("music/game/living_mice"))
+                .addCriterion("recorded/haggstrom", recordVanilla("music/game/haggstrom"))
+                .addCriterion("recorded/danny", recordVanilla("music/game/danny"))
+                .addCriterion("recorded/key", recordVanilla("music/game/key"))
+                .addCriterion("recorded/oxygene", recordVanilla("music/game/oxygene"))
+                .addCriterion("recorded/dry_hands", recordVanilla("music/game/dry_hands"))
+                .addCriterion("recorded/wet_hands", recordVanilla("music/game/wet_hands"))
+                .addCriterion("recorded/mice_on_venus", recordVanilla("music/game/mice_on_venus"))
 
                 // Volume Beta (creative songs not included for obvious reasons)
-                .addCriterion("recorded/concrete_halls", recordVanilla("game/nether/concrete_halls"))
-                .addCriterion("recorded/dead_voxel", recordVanilla("game/nether/dead_voxel"))
-                .addCriterion("recorded/warmth", recordVanilla("game/nether/warmth"))
-                .addCriterion("recorded/ballad_of_the_cats", recordVanilla("game/nether/ballad_of_the_cats"))
-                .addCriterion("recorded/boss", recordVanilla("game/end/boss"))
-                .addCriterion("recorded/the_end", recordVanilla("game/end/the_end"))
-                .addCriterion("recorded/alpha", recordVanilla("game/end/alpha", true))
+                .addCriterion("recorded/concrete_halls", recordVanilla("music/game/nether/concrete_halls"))
+                .addCriterion("recorded/dead_voxel", recordVanilla("music/game/nether/dead_voxel"))
+                .addCriterion("recorded/warmth", recordVanilla("music/game/nether/warmth"))
+                .addCriterion("recorded/ballad_of_the_cats", recordVanilla("music/game/nether/ballad_of_the_cats"))
+                .addCriterion("recorded/boss", recordVanilla("music/game/end/boss"))
+                .addCriterion("recorded/the_end", recordVanilla("music/game/end/the_end"))
+                .addCriterion("recorded/alpha", recordVanilla(Tracks.C418_ALPHA.identifier().getPath(), Tracks.C418_ALPHA.resolved(), true))
 
                 // Underwater Singles (1.13)
-                .addCriterion("recorded/shuniji", recordVanilla("game/water/shuniji"))
-                .addCriterion("recorded/dragon_fish", recordVanilla("game/water/dragon_fish"))
-                .addCriterion("recorded/axolotl", recordVanilla("game/water/axolotl"))
+                .addCriterion("recorded/shuniji", recordVanilla("music/game/water/shuniji"))
+                .addCriterion("recorded/dragon_fish", recordVanilla("music/game/water/dragon_fish"))
+                .addCriterion("recorded/axolotl", recordVanilla("music/game/water/axolotl"))
 
                 // Nether Update (1.16)
-                .addCriterion("recorded/rubedo", recordVanilla("game/nether/nether_wastes/rubedo"))
-                .addCriterion("recorded/chrysopoeia", recordVanilla("game/nether/crimson_forest/chrysopoeia"))
-                .addCriterion("recorded/so_below", recordVanilla("game/nether/soulsand_valley/so_below"))
+                .addCriterion("recorded/rubedo", recordVanilla("music/game/nether/nether_wastes/rubedo"))
+                .addCriterion("recorded/chrysopoeia", recordVanilla("music/game/nether/crimson_forest/chrysopoeia"))
+                .addCriterion("recorded/so_below", recordVanilla("music/game/nether/soulsand_valley/so_below"))
 
                 // Caves & Cliffs (1.17 / 1.18)
-                .addCriterion("recorded/stand_tall", recordVanilla("game/stand_tall"))
-                .addCriterion("recorded/left_to_bloom", recordVanilla("game/left_to_bloom"))
-                .addCriterion("recorded/ancestry", recordVanilla("game/ancestry"))
-                .addCriterion("recorded/wending", recordVanilla("game/wending"))
-                .addCriterion("recorded/infinite_amethyst", recordVanilla("game/infinite_amethyst"))
-                .addCriterion("recorded/one_more_day", recordVanilla("game/one_more_day"))
-                .addCriterion("recorded/floating_dream", recordVanilla("game/floating_dream"))
-                .addCriterion("recorded/comforting_memories", recordVanilla("game/comforting_memories"))
-                .addCriterion("recorded/an_ordinary_day", recordVanilla("game/an_ordinary_day"))
+                .addCriterion("recorded/stand_tall", recordVanilla("music/game/stand_tall"))
+                .addCriterion("recorded/left_to_bloom", recordVanilla("music/game/left_to_bloom"))
+                .addCriterion("recorded/ancestry", recordVanilla("music/game/ancestry"))
+                .addCriterion("recorded/wending", recordVanilla("music/game/wending"))
+                .addCriterion("recorded/infinite_amethyst", recordVanilla("music/game/infinite_amethyst"))
+                .addCriterion("recorded/one_more_day", recordVanilla("music/game/one_more_day"))
+                .addCriterion("recorded/floating_dream", recordVanilla("music/game/floating_dream"))
+                .addCriterion("recorded/comforting_memories", recordVanilla("music/game/comforting_memories"))
+                .addCriterion("recorded/an_ordinary_day", recordVanilla("music/game/an_ordinary_day"))
 
                 // The Wild Update (1.19)
-                .addCriterion("recorded/firebugs", recordVanilla("game/swamp/firebugs"))
-                .addCriterion("recorded/aerie", recordVanilla("game/swamp/aerie"))
-                .addCriterion("recorded/labyrinthine", recordVanilla("game/swamp/labyrinthine"))
+                .addCriterion("recorded/firebugs", recordVanilla("music/game/swamp/firebugs"))
+                .addCriterion("recorded/aerie", recordVanilla("music/game/swamp/aerie"))
+                .addCriterion("recorded/labyrinthine", recordVanilla("music/game/swamp/labyrinthine"))
 
                 // Trails & Tales (1.20)
-                .addCriterion("recorded/echo_in_the_wind", recordVanilla("game/echo_in_the_wind"))
-                .addCriterion("recorded/a_familiar_room", recordVanilla("game/a_familiar_room"))
-                .addCriterion("recorded/bromeliad", recordVanilla("game/bromeliad"))
-                .addCriterion("recorded/crescent_dunes", recordVanilla("game/crescent_dunes"))
+                .addCriterion("recorded/echo_in_the_wind", recordVanilla("music/game/echo_in_the_wind"))
+                .addCriterion("recorded/a_familiar_room", recordVanilla("music/game/a_familiar_room"))
+                .addCriterion("recorded/bromeliad", recordVanilla("music/game/bromeliad"))
+                .addCriterion("recorded/crescent_dunes", recordVanilla("music/game/crescent_dunes"))
 
                 // Tricky Trials (1.21)
-                .addCriterion("recorded/featherfall", recordVanilla("game/featherfall"))
-                .addCriterion("recorded/watcher", recordVanilla("game/watcher"))
-                .addCriterion("recorded/puzzlebox", recordVanilla("game/puzzlebox"))
-                .addCriterion("recorded/komorebi", recordVanilla("game/komorebi"))
-                .addCriterion("recorded/pokopoko", recordVanilla("game/pokopoko"))
-                .addCriterion("recorded/yakusoku", recordVanilla("game/yakusoku"))
-                .addCriterion("recorded/deeper", recordVanilla("game/deeper"))
-                .addCriterion("recorded/eld_unknown", recordVanilla("game/eld_unknown"))
-                .addCriterion("recorded/endless", recordVanilla("game/endless"))
+                .addCriterion("recorded/featherfall", recordVanilla("music/game/featherfall"))
+                .addCriterion("recorded/watcher", recordVanilla("music/game/watcher"))
+                .addCriterion("recorded/puzzlebox", recordVanilla("music/game/puzzlebox"))
+                .addCriterion("recorded/komorebi", recordVanilla("music/game/komorebi"))
+                .addCriterion("recorded/pokopoko", recordVanilla("music/game/pokopoko"))
+                .addCriterion("recorded/yakusoku", recordVanilla("music/game/yakusoku"))
+                .addCriterion("recorded/deeper", recordVanilla("music/game/deeper"))
+                .addCriterion("recorded/eld_unknown", recordVanilla("music/game/eld_unknown"))
+                .addCriterion("recorded/endless", recordVanilla("music/game/endless"))
 
                 // Chase the Skies (1.21.6)
-                .addCriterion("recorded/lilypad", recordVanilla("game/lilypad"))
-                .addCriterion("recorded/below_and_above", recordVanilla("game/below_and_above"))
-                .addCriterion("recorded/os_piano", recordVanilla("game/os_piano"))
-                .addCriterion("recorded/broken_clocks", recordVanilla("game/broken_clocks"))
-                .addCriterion("recorded/fireflies", recordVanilla("game/fireflies"))
-
-                // Chaos Cubed (26.2) (when updated)
+                .addCriterion("recorded/lilypad", recordVanilla("music/game/lilypad"))
+                .addCriterion("recorded/below_and_above", recordVanilla("music/game/below_and_above"))
+                .addCriterion("recorded/os_piano", recordVanilla("music/game/os_piano"))
+                .addCriterion("recorded/broken_clocks", recordVanilla("music/game/broken_clocks"))
+                .addCriterion("recorded/fireflies", recordVanilla("music/game/fireflies"))
                 .save(saver, Stancements.stancements("adventure/record_all_songs").toString());
 
         Advancement.Builder.advancement()
@@ -247,10 +245,10 @@ public class Stadvancements implements AdvancementSubProvider { // stancements a
     }
 
     private static Criterion<?> recordVanilla(String id) {
-        return recordVanilla(id, false);
+        return recordVanilla(id, false, false);
     }
 
-    private static Criterion<?> recordVanilla(String id, boolean copying) {
-        return RecordSongTrigger.TriggerInstance.recordedSong(new Track(Identifier.withDefaultNamespace(id), true), copying);
+    private static Criterion<?> recordVanilla(String id, boolean resolved, boolean copying) {
+        return RecordSongTrigger.TriggerInstance.recordedSong(new Track(Identifier.withDefaultNamespace(id), resolved), copying);
     }
 }

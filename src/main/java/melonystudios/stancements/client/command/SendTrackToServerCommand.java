@@ -4,12 +4,15 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import melonystudios.stancements.blockentity.custom.MusicRecorderBlockEntity;
+import melonystudios.stancements.client.ClientMusicStation;
 import melonystudios.stancements.component.custom.InventoryRecorder;
 import melonystudios.stancements.item.STItems;
+import melonystudios.stancements.misc.recording.MusicVolumes;
 import melonystudios.stancements.misc.recording.Track;
 import melonystudios.stancements.network.SendClientTrack;
 import melonystudios.stancements.network.StartRecordingAttempt;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -20,7 +23,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
@@ -74,24 +76,13 @@ public class SendTrackToServerCommand {
             }
         }
 
-        if (InventoryRecorder.canRecord(player.getOffhandItem(), track)) {
-            return sendMusicTrack(source, track, (short) 150, "send_track_to_server");
-        }
+        int[] returnValue = new int[] {0};
+        ClientMusicStation.findFirstInventoryRecorder(player, track, foundIndex -> {
+            returnValue[0] = 1;
+            sendMusicTrack(source, track, foundIndex, "send_track_to_server");
+        }, () -> source.sendFailure(Component.translatable("commands.mstudios.send_track_to_server.fail.in_inventory", player.getDisplayName())));
 
-        for (int i = 0; i < player.getInventory().getNonEquipmentItems().size(); i++) {
-            if (InventoryRecorder.canRecord(player.getInventory().getNonEquipmentItems().get(i), track)) {
-                return sendMusicTrack(source, track, (short) i, "send_track_to_server");
-            }
-        }
-
-        for (EquipmentSlot slot : EquipmentSlot.VALUES) {
-            if (InventoryRecorder.canRecord(player.getItemBySlot(slot), track)) {
-                return sendMusicTrack(source, track, SendClientTrack.EQUIPMENT_SLOT_INDEXES.get(slot), "send_track_to_server");
-            }
-        }
-
-        source.sendFailure(Component.translatable("commands.mstudios.send_track_to_server.fail.in_inventory", player.getDisplayName()));
-        return 0;
+        return returnValue[0];
     }
 
     private static int sendTrackToBlock(CommandSourceStack source, Track track, BlockPos recorderPos) throws CommandSyntaxException {
@@ -107,8 +98,12 @@ public class SendTrackToServerCommand {
             return 0;
         }
 
-        var options = Minecraft.getInstance().options;
-        var volumes = new StartRecordingAttempt.MusicVolumes(options.getSoundSourceVolume(SoundSource.MASTER) != 0.0, options.getSoundSourceVolume(SoundSource.MUSIC) != 0.0, options.getSoundSourceVolume(SoundSource.RECORDS) != 0.0);
+        Options options = Minecraft.getInstance().options;
+        MusicVolumes volumes = new MusicVolumes(
+                options.getSoundSourceVolume(SoundSource.MASTER) != 0.0,
+                options.getSoundSourceVolume(SoundSource.MUSIC) != 0.0,
+                options.getSoundSourceVolume(SoundSource.RECORDS) != 0.0
+        );
         ClientPacketDistributor.sendToServer(new StartRecordingAttempt(recorderPos, STItems.VINYL_DISC.toStack(), Optional.of(track), volumes));
 
         source.sendSuccess(() -> Component.translatable(
@@ -122,7 +117,7 @@ public class SendTrackToServerCommand {
     }
 
     public static int sendMusicTrack(CommandSourceStack source, Track track, short slotIndex, String commandID) {
-        ClientPacketDistributor.sendToServer(new SendClientTrack(track, slotIndex));
+        ClientPacketDistributor.sendToServer(new SendClientTrack(track, slotIndex, false));
         source.sendSuccess(() -> Component.translatable(
                 "commands.mstudios." + commandID + ".success." + (track.resolved() ? "resolved" : "unresolved"),
                 Component.literal(track.identifier().toString()).withStyle(style -> style.withBold(true))

@@ -12,6 +12,10 @@
     "stancements:poplar_shelf",
     "stancements:bamboo_shelf",
     "stancements:crimson_shelf",
-    "stancements:warped_shelf"
+    "stancements:warped_shelf",
+    {
+      "id": "#stancements:shelves",
+      "required": false
+    }
   ]
 }

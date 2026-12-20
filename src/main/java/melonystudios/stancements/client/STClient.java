@@ -26,7 +26,9 @@ import java.util.Optional;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-@Mod(value = Stancements.MOD_ID, dist = Dist.CLIENT)
+import static melonystudios.stancements.Stancements.MOD_ID;
+
+@Mod(value = MOD_ID, dist = Dist.CLIENT)
 public class STClient {
     /// A **queue** of all music discs blocking the [`MusicManager`][net.minecraft.client.sounds.MusicManager] from playing.
     public static final Queue<SoundInstance> DISCS_BLOCKING_MUSIC = new ConcurrentLinkedQueue<>();
@@ -37,7 +39,7 @@ public class STClient {
         eventBus.addListener(this::clientSetup);
 
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-        container.registerConfig(ModConfig.Type.CLIENT, STClientOptions.SPEC, "melonystudios/" + Stancements.MOD_ID + "-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, STClientOptions.SPEC, "melonystudios/" + MOD_ID + "-client.toml");
     }
 
     private void clientSetup(final FMLClientSetupEvent event) {}

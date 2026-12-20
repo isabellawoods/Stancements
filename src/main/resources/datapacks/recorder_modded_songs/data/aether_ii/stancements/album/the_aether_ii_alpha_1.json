@@ -1,0 +1,73 @@
+{
+  "cover_art": "aether_ii:gui/album_cover_art/the_aether_ii_alpha_1",
+  "description": {
+    "color": "#A0A0A0",
+    "translate": "album.aether_ii.the_aether_ii_alpha_1.description"
+  },
+  "link_tree": {
+    "link_tree.bandcamp": "https://sunsette.bandcamp.com/album/the-aether-ii-alpha-1-original-soundtrack",
+    "link_tree.youtube": "https://youtu.be/DODoz2JMyB0",
+    "link_tree.youtube_music": "https://music.youtube.com/watch?v=DODoz2JMyB0",
+
+    "link_tree.bandcamp.sunsette": "https://sunsette.bandcamp.com"
+  },
+  "name": {
+    "italic": true,
+    "translate": "album.aether_ii.the_aether_ii_alpha_1.title"
+  },
+  "songwriters": [
+    "sunsette"
+  ],
+  "tags": [
+    "ambient",
+    "electronic"
+  ],
+  "track_listing": [
+    {
+      "id": "aether_ii:revolutions",
+      "resolved": true
+    },
+    [
+      {
+        "id": "aether_ii:thin_air",
+        "resolved": true
+      },
+      "aether_ii:music/thin_air"
+    ],
+    [
+      {
+        "id": "aether_ii:polarity",
+        "resolved": true
+      },
+      "aether_ii:music/polarity"
+    ],
+    [
+      {
+        "id": "aether_ii:eulogy_for_a_whale",
+        "resolved": true
+      },
+      "aether_ii:music/eulogy_for_a_whale"
+    ],
+    [
+      {
+        "id": "aether_ii:waking_dream",
+        "resolved": true
+      },
+      "aether_ii:music/waking_dream"
+    ],
+    [
+      {
+        "id": "aether_ii:sunbeam",
+        "resolved": true
+      },
+      "aether_ii:music/sunbeam"
+    ],
+    [
+      {
+        "id": "aether_ii:exhale",
+        "resolved": true
+      },
+      "aether_ii:music/exhale"
+    ]
+  ]
+}

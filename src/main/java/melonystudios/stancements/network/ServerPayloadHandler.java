@@ -15,9 +15,10 @@ import java.util.Optional;
 
 /// Handles all serverbound payloads registered by *Stancements*.
 /// @see StartRecordingAttempt
+/// @see SendClientTrack
 public class ServerPayloadHandler {
-    /// Attempts to start a recording of music from the client's [`MusicManager`][melonystudios.stancements.mixin.recorder.CurrentMusicAccessor] or from adjacent jukeboxes.
-    /// @param receival The [StartRecordingAttempt] payload, containing the position, inserted disc, the client's music and the volumes of the client's music-related sliders.
+    /// Attempts to start a recording of music from the [client's music station][melonystudios.stancements.client.ClientMusicStation] or from adjacent jukeboxes.
+    /// @param receival The [StartRecordingAttempt] payload, containing the position, inserted disc, the client's music and the volumes of the client's sound-related sliders.
     /// @param context The payload context.
     @SuppressWarnings("deprecation")
     public static void startRecordingAttempt(StartRecordingAttempt receival, IPayloadContext context) {
@@ -36,7 +37,7 @@ public class ServerPayloadHandler {
         }
 
         // fire recording event ~isa 26-06-26
-        StartRecordingAttemptEvent event = StartRecordingAttemptEvent.recordMusic(context.player(), receival.position(), receival.recordableDisc(), receival.clientTrack());
+        StartRecordingAttemptEvent event = StartRecordingAttemptEvent.recordTrack(context.player(), receival.clientTrack(), receival.position(), receival.recordableDisc());
         if (event.isCanceled()) {
             // at least put the disc in the recorder if it can't be recorded
             blockEntity.insertDisc(receival.recordableDisc());
@@ -61,10 +62,15 @@ public class ServerPayloadHandler {
     }
 
     /// Starts a recording on the `inventory_recorder` located at the given slot index.
-    /// @param payload The [SendClientTrack] payload, containing the [music track][melonystudios.stancements.misc.recording.Track] to record at a given slot.
+    /// @param payload The [SendClientTrack] payload, containing the music [track][melonystudios.stancements.misc.recording.Track] to record at a given slot.
     /// @param context The payload context.
     public static void receiveClientTrack(SendClientTrack payload, IPayloadContext context) {
         var slot = context.player().getSlot(payload.slotIndex());
-        if (slot != null) InventoryRecorder.startRecording(context.player().level(), slot.get(), payload.clientTrack());
+        if (slot == null) return;
+
+        StartRecordingAttemptEvent event = StartRecordingAttemptEvent.recordTrack(context.player(), payload.clientTrack().optionally(), slot.get(), payload.slotIndex());
+        if (event.isCanceled() || event.clientTrack().isEmpty()) return;
+
+        InventoryRecorder.startRecording(context.player().level(), slot.get(), payload.clientTrack(), payload.showRecordingText());
     }
 }

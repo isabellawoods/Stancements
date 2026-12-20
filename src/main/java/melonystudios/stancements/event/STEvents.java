@@ -6,6 +6,7 @@ import melonystudios.stancements.block.custom.GildedRailBlock;
 import melonystudios.stancements.block.custom.MusicRecorderBlock;
 import melonystudios.stancements.block.custom.MusicRemixerBlock;
 import melonystudios.stancements.block.custom.TaggingRailBlock;
+import melonystudios.stancements.blockentity.STBlockEntities;
 import melonystudios.stancements.client.network.ClientPayloadHandler;
 import melonystudios.stancements.client.network.RequestRecordingAttempt;
 import melonystudios.stancements.command.ApplyDiscStyleCommand;
@@ -15,11 +16,11 @@ import melonystudios.stancements.command.UpdateRecordedDiscCommand;
 import melonystudios.stancements.component.STDataComponents;
 import melonystudios.stancements.data.loot.STLootModifierProvider;
 import melonystudios.stancements.data.loot.STLootTableProvider;
-import melonystudios.stancements.data.misc.STDataMapsProvider;
-import melonystudios.stancements.data.misc.STDataPackRegistriesProvider;
-import melonystudios.stancements.data.misc.STRecipeProvider;
-import melonystudios.stancements.data.misc.Stadvancements;
 import melonystudios.stancements.data.model.STModelProvider;
+import melonystudios.stancements.data.registry.STDataMapProvider;
+import melonystudios.stancements.data.registry.STDataPackRegistriesProvider;
+import melonystudios.stancements.data.registry.STRecipeProvider;
+import melonystudios.stancements.data.registry.Stadvancements;
 import melonystudios.stancements.data.tag.STBlockTagsProvider;
 import melonystudios.stancements.data.tag.STItemTagsProvider;
 import melonystudios.stancements.data.tag.STJukeboxSongTagsProvider;
@@ -57,19 +58,19 @@ import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.tooltip.TooltipLocation;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
-import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import net.neoforged.neoforge.event.RegisterTooltipAppendersEvent;
+import net.neoforged.neoforge.event.*;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.RegisterCauldronFluidContentEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
+import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -92,7 +93,7 @@ public class STEvents {
         generator.addProvider(true, new STRecipeProvider.Runner(output, registries));
         generator.addProvider(true, new STLootTableProvider(output, registries));
         generator.addProvider(true, new STLootModifierProvider(output, registries));
-        generator.addProvider(true, new STDataMapsProvider(output, registries));
+        generator.addProvider(true, new STDataMapProvider(output, registries));
 
         // Tags
         STBlockTagsProvider blockTags = new STBlockTagsProvider(output, registries);
@@ -124,6 +125,16 @@ public class STEvents {
         event.dataPackRegistry(STRegistries.RECORDED_DISC_STYLE, RecordedDiscStyle.CODEC, RecordedDiscStyle.CODEC);
         event.dataPackRegistry(STRegistries.VINYL_MODIFIER, VinylModifier.DIRECT_CODEC, VinylModifier.DIRECT_CODEC);
         event.dataPackRegistry(STRegistries.ALBUM, Album.DIRECT_CODEC, Album.DIRECT_CODEC);
+    }
+
+    @SubscribeEvent
+    public static void onServerStopping(ServerStoppingEvent event) {
+        Album.clearListingMappings("as the server is closing");
+    }
+
+    @SubscribeEvent
+    public static void onResourceReload(AddServerReloadListenersEvent event) {
+        Album.clearListingMappings("due to a resource manager reload");
     }
 
     @SubscribeEvent
@@ -225,5 +236,10 @@ public class STEvents {
                 event.registerEntity(STCapabilities.MINECART_TAGS, type, (entity, _) -> entity.getData(STAttachmentTypes.MINECART_TAGS.get()));
             }
         }
+
+        event.registerBlockEntity(Capabilities.Item.BLOCK, STBlockEntities.MUSIC_RECORDER.get(),
+                (recorder, _) -> VanillaContainerWrapper.of(recorder));
+        event.registerBlockEntity(Capabilities.Item.BLOCK, STBlockEntities.ALBUM.get(),
+                (album, _) -> VanillaContainerWrapper.of(album));
     }
 }

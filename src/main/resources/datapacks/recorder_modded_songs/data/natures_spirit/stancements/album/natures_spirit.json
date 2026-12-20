@@ -1,0 +1,61 @@
+{
+  "cover_art": "natures_spirit:gui/album_cover_art/natures_spirit",
+  "description": {
+    "color": "#A0A0A0",
+    "translate": "album.natures_spirit.natures_spirit.description"
+  },
+  "link_tree": {
+    "link_tree.amazon_music": "https://music.amazon.com/albums/B0CKKS7B4R",
+    "link_tree.apple_music": "https://music.apple.com/album/natures-spirit-ep/1710695081",
+    "link_tree.bandcamp": "https://ludocrypt.bandcamp.com/album/natures-spirit",
+    "link_tree.deezer": "https://deezer.com/album/497170361",
+    "link_tree.spotify": "https://open.spotify.com/album/5sWYN13btSD3QVcbfZAZf9",
+    "link_tree.tidal": "https://tidal.com/album/natures-spirit/320180770",
+    "link_tree.youtube": "https://www.youtube.com/playlist?list=OLAK5uy_ldgXriAj7dyVqf_2YucWelpxAivaIMPX8",
+    "link_tree.youtube_music": "https://music.youtube.com/playlist?list=OLAK5uy_n2o9V60GPHOQEWzB2yKS2vHB8iRphEERI",
+
+    "link_tree.bandcamp.ludocrypt": "https://ludocrypt.bandcamp.com",
+    "link_tree.soundcloud.ludocrypt": "https://soundcloud.com/ludocrypt"
+  },
+  "name": {
+    "italic": true,
+    "translate": "album.natures_spirit.natures_spirit.title"
+  },
+  "songwriters": [
+    "LudoCrypt"
+  ],
+  "tags": [
+    "ambient",
+    "electronic"
+  ],
+  "track_listing": [
+    [
+      {
+        "id": "natures_spirit:music.overworld.aspen",
+        "resolved": true
+      },
+      "natures_spirit:music.overworld.aspen"
+    ],
+    [
+      {
+        "id": "natures_spirit:music.overworld.wisteria",
+        "resolved": true
+      },
+      "natures_spirit:music.overworld.wisteria"
+    ],
+    [
+      {
+        "id": "natures_spirit:music.overworld.redwood",
+        "resolved": true
+      },
+      "natures_spirit:music.overworld.redwood"
+    ],
+    [
+      {
+        "id": "natures_spirit:music.overworld.maple",
+        "resolved": true
+      },
+      "natures_spirit:music.overworld.maple"
+    ]
+  ]
+}
